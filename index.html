@@ -1,0 +1,1863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Universal USDT Swing Plan Generator — LuxAlgo R&amp;B Terminal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"IBM Plex Mono"', '"Space Mono"', 'ui-monospace', 'monospace'],
+            mono: ['"Space Mono"', '"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            vintage: {
+              bg: 'var(--bg-main)',
+              card: 'var(--bg-card)',
+              panel: 'var(--bg-panel)',
+              ink: 'var(--text-ink)',
+              muted: 'var(--text-muted)',
+              grid: 'var(--border-grid)',
+              bull: 'var(--accent-bull)',
+              bear: 'var(--accent-bear)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root,
+    [data-theme="vintage"] {
+      --bg-main: #F3EFE0;
+      --bg-card: #EAE4D0;
+      --bg-panel: #E5DEC9;
+      --bg-chart: #EFEAD8;
+      --text-ink: #141414;
+      --text-muted: #575349;
+      --border-grid: #C9C2AE;
+      --accent-bull: #0F8B46;
+      --accent-bear: #C92A2A;
+      --chart-bull: #0F8B46;
+      --chart-bear: #C92A2A;
+      --chart-tag-text: #F3EFE0;
+      --shadow-color: #141414;
+    }
+
+    [data-theme="bw"] {
+      --bg-main: #FFFFFF;
+      --bg-card: #F4F4F5;
+      --bg-panel: #E4E4E7;
+      --bg-chart: #FAFAFA;
+      --text-ink: #09090B;
+      --text-muted: #52525B;
+      --border-grid: #D4D4D8;
+      --accent-bull: #09090B;
+      --accent-bear: #52525B;
+      --chart-bull: #09090B;
+      --chart-bear: #FFFFFF;
+      --chart-tag-text: #FFFFFF;
+      --shadow-color: #09090B;
+    }
+
+    [data-theme="dark"] {
+      --bg-main: #0D0F12;
+      --bg-card: #151920;
+      --bg-panel: #1E242E;
+      --bg-chart: #11141A;
+      --text-ink: #F1F5F9;
+      --text-muted: #94A3B8;
+      --border-grid: #2D3542;
+      --accent-bull: #10B981;
+      --accent-bear: #EF4444;
+      --chart-bull: #10B981;
+      --chart-bear: #EF4444;
+      --chart-tag-text: #0D0F12;
+      --shadow-color: #000000;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-ink);
+      font-family: 'IBM Plex Mono', 'Space Mono', ui-monospace, monospace;
+      overflow-x: hidden;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .vintage-box {
+      border: 1.5px solid var(--text-ink);
+      box-shadow: 3px 3px 0px var(--shadow-color);
+    }
+
+    .vintage-box-sm {
+      border: 1.5px solid var(--text-ink);
+      box-shadow: 2px 2px 0px var(--shadow-color);
+    }
+
+    input[type="range"].time-scrubber {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    input[type="range"].time-scrubber::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 0px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--text-ink);
+    }
+
+    input[type="range"].time-scrubber::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      margin-top: -7px;
+      background-color: var(--text-ink);
+      border: 2px solid var(--bg-main);
+      outline: 1.5px solid var(--text-ink);
+      height: 20px;
+      width: 14px;
+      border-radius: 0px;
+    }
+
+    input[type="range"].time-scrubber::-moz-range-track {
+      height: 8px;
+      border-radius: 0px;
+      background: var(--bg-panel);
+      border: 1.5px solid var(--text-ink);
+    }
+
+    input[type="range"].time-scrubber::-moz-range-thumb {
+      background-color: var(--text-ink);
+      border: 2px solid var(--bg-main);
+      outline: 1.5px solid var(--text-ink);
+      height: 20px;
+      width: 14px;
+      border-radius: 0px;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-vintage-bg text-vintage-ink antialiased selection:bg-vintage-ink selection:text-vintage-bg">
+  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+
+    <!-- HEADER & PAIR INPUT -->
+    <header class="vintage-box mb-6 bg-vintage-card p-4 sm:p-6">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-vintage-ink pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center gap-2 border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-vintage-bg">
+            <span class="h-2 w-2 bg-vintage-bull"></span>
+            LUXALGO R&amp;B TERMINAL
+          </span>
+          <span id="data-source-badge" class="inline-flex items-center gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink">
+            <span class="h-2 w-2 bg-vintage-ink"></span>
+            LOADING DATA...
+          </span>
+          <span class="border-[1.5px] border-vintage-ink bg-vintage-panel px-2.5 py-1 font-mono text-xs font-semibold text-vintage-muted">
+            NO API KEY REQUIRED
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="hidden font-mono text-[11px] font-bold uppercase tracking-wider text-vintage-muted sm:inline">
+            THEME:
+          </span>
+          <div class="inline-flex gap-1" role="group" aria-label="Select Color Theme">
+            <button
+              type="button"
+              data-theme-btn="vintage"
+              class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-bg transition"
+            >
+              VINTAGE
+            </button>
+            <button
+              type="button"
+              data-theme-btn="bw"
+              class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition"
+            >
+              B&amp;W
+            </button>
+            <button
+              type="button"
+              data-theme-btn="dark"
+              class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition"
+            >
+              DARK
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+        <div class="space-y-1.5">
+          <h1 class="font-mono text-xl font-bold uppercase tracking-tight text-vintage-ink sm:text-2xl">
+            Swing Trading Plan for USDT pair
+          </h1>
+          <p class="max-w-2xl text-xs leading-relaxed text-vintage-muted sm:text-sm">
+            Enter any base crypto symbol to automatically compute 4H market structure, LuxAlgo Retest &amp; Break parameters, execution zones, and UTC+7 / UTC session schedules.
+          </p>
+        </div>
+
+        <div class="w-full lg:w-auto lg:min-w-[440px]">
+          <form id="pair-form" class="flex flex-col gap-2.5 sm:flex-row">
+            <div class="relative flex flex-1 items-center">
+              <input
+                id="coin-input"
+                type="text"
+                value="BTC"
+                maxlength="15"
+                placeholder="TYPE COIN (ETH, SOL, SUI)"
+                aria-label="Base coin symbol"
+                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg py-2.5 pl-3.5 pr-16 font-mono text-sm font-bold uppercase text-vintage-ink placeholder-vintage-muted/60 focus:outline-none"
+              />
+              <span class="pointer-events-none absolute right-2.5 border-[1.5px] border-vintage-ink bg-vintage-card px-2 py-0.5 font-mono text-xs font-bold text-vintage-ink">
+                USDT
+              </span>
+            </div>
+
+            <button
+              id="btn-generate"
+              type="submit"
+              class="vintage-box-sm inline-flex items-center justify-center gap-2 bg-vintage-ink px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-vintage-bg transition hover:opacity-90 disabled:opacity-60"
+            >
+              <span id="btn-generate-text">GENERATE PLAN</span>
+            </button>
+          </form>
+
+          <div class="mt-3 flex flex-wrap items-center gap-1.5">
+            <span class="mr-1 font-mono text-[11px] font-bold uppercase text-vintage-muted">QUICK:</span>
+            <div id="quick-pills" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="market-metrics-strip" class="mt-5 grid grid-cols-2 gap-3 border-t-2 border-vintage-ink pt-4 sm:grid-cols-3 lg:grid-cols-6"></div>
+    </header>
+
+    <!-- STATUS BANNER -->
+    <div id="status-banner" class="vintage-box-sm mb-6 hidden bg-vintage-panel px-4 py-3 text-xs text-vintage-ink sm:text-sm">
+      <div class="flex items-center justify-between gap-3">
+        <span id="status-banner-text" class="font-medium"></span>
+        <button id="btn-hide-banner" type="button" class="shrink-0 border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-vintage-bg hover:bg-vintage-bear">
+          CLOSE
+        </button>
+      </div>
+    </div>
+
+    <!-- MAIN GRID: CANDLESTICK CHART & SCENARIOS -->
+    <div class="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+
+      <!-- Left Column: 4H Candlestick Chart -->
+      <section aria-label="4H Candlestick Chart and R&B Zones" class="vintage-box flex flex-col justify-between bg-vintage-card p-4 sm:p-6 lg:col-span-7">
+        <div>
+          <div class="mb-4 flex flex-col gap-3 border-b-2 border-vintage-ink pb-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-sm font-bold text-vintage-ink">~</span>
+                <h2 id="chart-title" class="font-mono text-sm font-bold uppercase tracking-wide text-vintage-ink sm:text-base">
+                  4H STRUCTURE VS R&amp;B ZONES // BTCUSDT
+                </h2>
+                <span id="chart-bias-badge" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-vintage-ink">
+                  BEARISH BIAS
+                </span>
+              </div>
+              <p class="mt-1 text-xs text-vintage-muted">
+                Last 45 4H candles with Retest Zone (Dashed), Entry, SL, and TP1/TP2 targets.
+              </p>
+            </div>
+
+            <div class="inline-flex gap-1.5">
+              <button
+                id="btn-chart-scen1"
+                type="button"
+                class="border-[1.5px] border-vintage-ink bg-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-bg transition"
+              >
+                SCENARIO 1
+              </button>
+              <button
+                id="btn-chart-scen2"
+                type="button"
+                class="border-[1.5px] border-vintage-ink bg-vintage-panel px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-bg transition"
+              >
+                SCENARIO 2
+              </button>
+            </div>
+          </div>
+
+          <div id="chart-container-box" class="relative overflow-hidden border-[1.5px] border-vintage-ink" style="background-color: var(--bg-chart);">
+            <svg
+              id="candlestick-svg"
+              viewBox="0 0 820 380"
+              class="h-[290px] w-full sm:h-[360px] select-none"
+              preserveAspectRatio="none"
+            ></svg>
+            <div id="chart-hover-info" class="pointer-events-none absolute top-2.5 left-3 flex flex-wrap items-center gap-2 border-[1.5px] border-vintage-ink bg-vintage-bg/95 px-2.5 py-1 font-mono text-[11px] text-vintage-ink">
+              <span>HOVER OVER ANY CANDLE FOR OHLC DETAILS</span>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center gap-4 border-b border-vintage-ink/30 pb-3 font-mono text-[11px] font-semibold text-vintage-ink">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block h-3 w-3 border border-vintage-ink" style="background-color: var(--chart-bull);"></span>
+              BULLISH CANDLE
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block h-3 w-3 border border-vintage-ink" style="background-color: var(--chart-bear);"></span>
+              BEARISH CANDLE
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-vintage-ink"></span>
+              RETEST ZONE
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block h-0.5 w-4 bg-vintage-bull"></span>
+              TARGET TP2
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="inline-block h-0.5 w-4 bg-vintage-bear"></span>
+              STOP LOSS
+            </span>
+          </div>
+        </div>
+
+        <div class="mt-4 border-[1.5px] border-vintage-ink bg-vintage-bg p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="font-mono text-xs font-bold uppercase tracking-wider text-vintage-ink">
+                LUXALGO R&amp;B INDICATOR SETTINGS (1H / 4H)
+              </span>
+              <p id="volatility-profile-note" class="mt-0.5 text-xs text-vintage-muted">
+                Auto-calibrated based on this pair's 4H ATR ratio.
+              </p>
+            </div>
+            <span id="atr-regime-badge" class="border-[1.5px] border-vintage-ink bg-vintage-card px-2.5 py-1 font-mono text-xs font-bold uppercase text-vintage-ink">
+              VOLATILITY: MODERATE
+            </span>
+          </div>
+
+          <div id="rb-settings-grid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+        </div>
+      </section>
+
+      <!-- Right Column: Scenarios & Position Calculator -->
+      <div class="flex flex-col gap-6 lg:col-span-5">
+        <section aria-label="Swing Trading Scenarios" class="space-y-4">
+          <div id="scenario-1-card"></div>
+          <div id="scenario-2-card"></div>
+        </section>
+
+        <section aria-label="Position Sizing Calculator" class="vintage-box bg-vintage-card p-4 sm:p-5">
+          <div class="mb-3 flex items-center justify-between border-b-[1.5px] border-vintage-ink pb-2.5">
+            <div>
+              <h3 class="font-mono text-sm font-bold uppercase text-vintage-ink">POSITION SIZING CALCULATOR</h3>
+              <p class="text-xs text-vintage-muted">USDT position size based on active scenario stop-loss distance.</p>
+            </div>
+            <span id="calc-active-scen-label" class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-vintage-bg">
+              SCENARIO 1
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="input-capital" class="mb-1 block font-mono text-[11px] font-bold uppercase text-vintage-ink">ACCOUNT BALANCE (USDT)</label>
+              <input
+                id="input-capital"
+                type="number"
+                min="10"
+                step="50"
+                value="1000"
+                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-2 font-mono text-sm font-bold text-vintage-ink focus:outline-none tabular-nums"
+              />
+            </div>
+            <div>
+              <label for="input-risk-pct" class="mb-1 block font-mono text-[11px] font-bold uppercase text-vintage-ink">RISK PER TRADE (%)</label>
+              <input
+                id="input-risk-pct"
+                type="number"
+                min="0.1"
+                max="20"
+                step="0.25"
+                value="1.5"
+                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-2 font-mono text-sm font-bold text-vintage-ink focus:outline-none tabular-nums"
+              />
+            </div>
+          </div>
+
+          <div id="position-calc-output" class="mt-3.5 grid grid-cols-3 gap-2 border-[1.5px] border-vintage-ink bg-vintage-bg p-3 font-mono text-xs"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- 24-HOUR TRADING SESSION SCHEDULE -->
+    <section aria-label="24-Hour Trading Session Schedule" class="vintage-box bg-vintage-card p-4 sm:p-6">
+      <div class="mb-5 flex flex-col gap-4 border-b-2 border-vintage-ink pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-mono text-base font-bold uppercase text-vintage-ink sm:text-lg">
+              24-HOUR TRADING SESSION SCHEDULE &amp; TIMELINE
+            </h2>
+            <span id="active-tz-pill" class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-vintage-bg">
+              REF: UTC+7 (WIB)
+            </span>
+          </div>
+          <p id="timeline-subtitle" class="mt-1 text-xs text-vintage-muted sm:text-sm">
+            Drag the scrubber or click any session block to inspect optimal execution windows for your swing plan.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex gap-1" role="group" aria-label="Select Primary Timezone">
+            <button
+              id="btn-tz-wib"
+              type="button"
+              class="border-[1.5px] border-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase transition"
+            >
+              UTC+7 (WIB)
+            </button>
+            <button
+              id="btn-tz-utc"
+              type="button"
+              class="border-[1.5px] border-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase transition"
+            >
+              UTC
+            </button>
+          </div>
+
+          <span id="formatted-time-readout" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold text-vintage-ink tabular-nums">
+            00:00 UTC+7 &middot; 17:00 UTC
+          </span>
+
+          <button
+            id="btn-sync-now"
+            type="button"
+            class="border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink transition hover:bg-vintage-ink hover:text-vintage-bg"
+          >
+            SYNC NOW
+          </button>
+
+          <button
+            id="btn-toggle-autoplay"
+            type="button"
+            class="inline-flex items-center gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink transition hover:bg-vintage-ink hover:text-vintage-bg"
+          >
+            <span id="autoplay-dot" class="h-2 w-2 bg-vintage-muted"></span>
+            <span id="autoplay-label">SIMULATE: OFF</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="active-status-strip" class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
+
+      <div class="relative mb-3 pt-6 pb-2">
+        <div id="timeline-marker" class="pointer-events-none absolute top-0 z-20 -translate-x-1/2 flex flex-col items-center transition-all duration-75" style="left: 0%;">
+          <span id="marker-time-tag" class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold text-vintage-bg tabular-nums">
+            00:00 WIB
+          </span>
+          <div class="h-14 w-[2px] bg-vintage-ink"></div>
+        </div>
+
+        <div
+          id="timeline-track"
+          class="relative h-12 w-full cursor-pointer overflow-hidden border-[1.5px] border-vintage-ink bg-vintage-bg select-none"
+          title="Click anywhere on the 24-hour bar to jump to that time"
+        >
+          <div id="timeline-grid" class="pointer-events-none absolute inset-0 grid grid-cols-24"></div>
+          <div id="timeline-blocks" class="absolute inset-0"></div>
+        </div>
+
+        <div id="timeline-labels" class="mt-2 flex justify-between font-mono text-[10px] font-bold text-vintage-muted sm:text-xs tabular-nums"></div>
+      </div>
+
+      <div class="mb-6 flex flex-col gap-3 border-b-2 border-vintage-ink pb-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-1 items-center gap-3">
+          <label for="time-scrubber" class="shrink-0 font-mono text-xs font-bold uppercase text-vintage-ink">
+            SCRUB TIME:
+          </label>
+          <input
+            id="time-scrubber"
+            type="range"
+            min="0"
+            max="1439"
+            step="15"
+            value="0"
+            class="time-scrubber w-full"
+            aria-label="Scrub time in 15-minute increments"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 font-mono text-[11px] font-bold uppercase text-vintage-muted">JUMP:</span>
+          <button type="button" data-jump-min="420" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg">
+            07:00 WIB
+          </button>
+          <button type="button" data-jump-min="840" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg">
+            14:00 WIB
+          </button>
+          <button type="button" data-jump-min="1170" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg">
+            19:30 WIB
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <div class="overflow-x-auto lg:col-span-7">
+          <table class="w-full border-collapse border-[1.5px] border-vintage-ink bg-vintage-bg text-left">
+            <thead>
+              <tr class="border-b-[1.5px] border-vintage-ink bg-vintage-panel font-mono text-xs font-bold uppercase text-vintage-ink">
+                <th class="border-r border-vintage-ink/30 p-3">Trading Session</th>
+                <th id="th-wib" class="border-r border-vintage-ink/30 p-3">UTC+7 (WIB)</th>
+                <th id="th-utc" class="border-r border-vintage-ink/30 p-3">UTC</th>
+                <th class="p-3">Execution Focus (<span id="table-pair-label">BTCUSDT</span>)</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-table-body" class="divide-y divide-vintage-ink/30 text-xs sm:text-sm"></tbody>
+          </table>
+        </div>
+
+        <div class="space-y-3 lg:col-span-5">
+          <div class="flex items-center justify-between border-b-[1.5px] border-vintage-ink pb-2">
+            <h3 class="font-mono text-sm font-bold uppercase text-vintage-ink">EXECUTION PREP CHECKLIST</h3>
+            <button
+              id="btn-reset-checklists"
+              type="button"
+              class="font-mono text-xs font-bold uppercase text-vintage-bear hover:underline"
+            >
+              RESET CHECKS
+            </button>
+          </div>
+          <div id="session-cards-container" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var POPULAR_COINS = ['BTC', 'ETH', 'SOL', 'XRP', 'SUI', 'DOGE', 'BNB', 'AVAX'];
+
+      var THEME_PALETTES = {
+        vintage: {
+          grid: '#C9C2AE',
+          muted: '#575349',
+          ink: '#141414',
+          bull: '#0F8B46',
+          bear: '#C92A2A',
+          tagText: '#F3EFE0',
+          zoneOpacity: '0.09',
+          sessionBg: ['#575349', '#0F8B46', '#141414'],
+          sessionText: '#F3EFE0'
+        },
+        bw: {
+          grid: '#D4D4D8',
+          muted: '#52525B',
+          ink: '#09090B',
+          bull: '#09090B',
+          bear: '#FFFFFF',
+          tagText: '#FFFFFF',
+          zoneOpacity: '0.08',
+          sessionBg: ['#52525B', '#27272A', '#09090B'],
+          sessionText: '#FFFFFF'
+        },
+        dark: {
+          grid: '#2D3542',
+          muted: '#94A3B8',
+          ink: '#F1F5F9',
+          bull: '#10B981',
+          bear: '#EF4444',
+          tagText: '#0D0F12',
+          zoneOpacity: '0.14',
+          sessionBg: ['#475569', '#059669', '#2563EB'],
+          sessionText: '#F8FAFC'
+        }
+      };
+
+      function padZero(num) {
+        return num < 10 ? '0' + String(num) : String(num);
+      }
+
+      function getNowMinutesWib() {
+        var now = new Date();
+        var utcTotal = now.getUTCHours() * 60 + now.getUTCMinutes();
+        return (utcTotal + 420) % 1440;
+      }
+
+      function sanitizeBaseCoin(raw) {
+        var cleaned = String(raw || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+        if (cleaned.length > 4 && cleaned.slice(-4) === 'USDT') {
+          cleaned = cleaned.slice(0, -4);
+        }
+        return cleaned || 'BTC';
+      }
+
+      function formatPrice(val) {
+        var num = Number(val);
+        if (!isFinite(num) || isNaN(num)) return '0.00';
+        var abs = Math.abs(num);
+        if (abs >= 1000) return num.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (abs >= 1) return num.toFixed(3);
+        if (abs >= 0.01) return num.toFixed(4);
+        return num.toFixed(6);
+      }
+
+      function getMaxHigh(candles) {
+        var maxVal = -Infinity;
+        for (var i = 0; i < candles.length; i++) {
+          if (candles[i].high > maxVal) maxVal = candles[i].high;
+        }
+        return isFinite(maxVal) ? maxVal : 0;
+      }
+
+      function getMinLow(candles) {
+        var minVal = Infinity;
+        for (var i = 0; i < candles.length; i++) {
+          if (candles[i].low < minVal) minVal = candles[i].low;
+        }
+        return isFinite(minVal) ? minVal : 0;
+      }
+
+      var appState = {
+        theme: 'vintage',
+        baseCoin: 'BTC',
+        symbol: 'BTCUSDT',
+        dataSource: 'LOADING',
+        candles: [],
+        ticker: null,
+        plan: null,
+        activeChartScenario: 1,
+        primaryTimezone: 'WIB',
+        currentMinutesWib: getNowMinutesWib(),
+        autoAdvanceTimer: null,
+        expandedSessionIds: {
+          'daily-close': false,
+          'london-open': true,
+          'ny-open': true
+        },
+        checkedItems: {}
+      };
+
+      function applyTheme(themeKey) {
+        var valid = THEME_PALETTES[themeKey] ? themeKey : 'vintage';
+        appState.theme = valid;
+        document.documentElement.setAttribute('data-theme', valid);
+
+        var btns = document.querySelectorAll('[data-theme-btn]');
+        for (var i = 0; i < btns.length; i++) {
+          var b = btns[i];
+          var isMatch = b.getAttribute('data-theme-btn') === valid;
+          b.className = isMatch
+            ? 'border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-bg transition'
+            : 'border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition';
+        }
+
+        if (appState.plan && appState.candles.length) {
+          renderCandlestickChart();
+          renderTimelineAndSchedule();
+        }
+      }
+
+      function showBanner(msg) {
+        var banner = document.getElementById('status-banner');
+        var textEl = document.getElementById('status-banner-text');
+        if (banner && textEl) {
+          textEl.textContent = msg;
+          banner.classList.remove('hidden');
+        }
+      }
+
+      function hideBanner() {
+        var banner = document.getElementById('status-banner');
+        if (banner) {
+          banner.classList.add('hidden');
+        }
+      }
+
+      function fetchFromBybit(symbol) {
+        var klineUrl = 'https://api.bybit.com/v5/market/kline?category=spot&symbol=' + encodeURIComponent(symbol) + '&interval=240&limit=60';
+        var tickerUrl = 'https://api.bybit.com/v5/market/tickers?category=spot&symbol=' + encodeURIComponent(symbol);
+
+        return Promise.all([fetch(klineUrl), fetch(tickerUrl)])
+          .then(function (responses) {
+            if (!responses[0].ok || !responses[1].ok) {
+              throw new Error('Bybit HTTP error');
+            }
+            return Promise.all([responses[0].json(), responses[1].json()]);
+          })
+          .then(function (data) {
+            var kJson = data[0];
+            var tJson = data[1];
+            if (!kJson || kJson.retCode !== 0 || !kJson.result || !kJson.result.list || kJson.result.list.length < 20) {
+              throw new Error('Bybit empty klines');
+            }
+            var rawList = kJson.result.list.slice().reverse();
+            var candles = [];
+            for (var i = 0; i < rawList.length; i++) {
+              var row = rawList[i];
+              candles.push({
+                time: Number(row[0]),
+                open: Number(row[1]),
+                high: Number(row[2]),
+                low: Number(row[3]),
+                close: Number(row[4]),
+                volume: Number(row[5])
+              });
+            }
+
+            var lastClose = candles[candles.length - 1].close;
+            var tItem = (tJson && tJson.result && tJson.result.list && tJson.result.list[0]) ? tJson.result.list[0] : null;
+            var ticker = {
+              lastPrice: tItem ? Number(tItem.lastPrice) : lastClose,
+              price24hPcnt: tItem ? Number(tItem.price24hPcnt) * 100 : 0,
+              high24h: tItem ? Number(tItem.highPrice24h) : getMaxHigh(candles.slice(-6)),
+              low24h: tItem ? Number(tItem.lowPrice24h) : getMinLow(candles.slice(-6)),
+              volume24h: tItem ? Number(tItem.turnover24h) : 0
+            };
+
+            return {
+              source: 'BYBIT SPOT PUBLIC API',
+              candles: candles,
+              ticker: ticker
+            };
+          });
+      }
+
+      function fetchFromBinanceDomain(domain, label, symbol) {
+        var klineUrl = domain + '/api/v3/klines?symbol=' + encodeURIComponent(symbol) + '&interval=4h&limit=60';
+        var tickerUrl = domain + '/api/v3/ticker/24hr?symbol=' + encodeURIComponent(symbol);
+
+        return Promise.all([fetch(klineUrl), fetch(tickerUrl)])
+          .then(function (responses) {
+            if (!responses[0].ok || !responses[1].ok) {
+              throw new Error(label + ' HTTP error');
+            }
+            return Promise.all([responses[0].json(), responses[1].json()]);
+          })
+          .then(function (data) {
+            var kJson = data[0];
+            var tJson = data[1];
+            if (!Array.isArray(kJson) || kJson.length < 20) {
+              throw new Error(label + ' empty klines');
+            }
+            var candles = [];
+            for (var i = 0; i < kJson.length; i++) {
+              var row = kJson[i];
+              candles.push({
+                time: Number(row[0]),
+                open: Number(row[1]),
+                high: Number(row[2]),
+                low: Number(row[3]),
+                close: Number(row[4]),
+                volume: Number(row[5])
+              });
+            }
+
+            var lastClose = candles[candles.length - 1].close;
+            var ticker = {
+              lastPrice: tJson && tJson.lastPrice ? Number(tJson.lastPrice) : lastClose,
+              price24hPcnt: tJson && tJson.priceChangePercent ? Number(tJson.priceChangePercent) : 0,
+              high24h: tJson && tJson.highPrice ? Number(tJson.highPrice) : getMaxHigh(candles.slice(-6)),
+              low24h: tJson && tJson.lowPrice ? Number(tJson.lowPrice) : getMinLow(candles.slice(-6)),
+              volume24h: tJson && tJson.quoteVolume ? Number(tJson.quoteVolume) : 0
+            };
+
+            return {
+              source: label,
+              candles: candles,
+              ticker: ticker
+            };
+          });
+      }
+
+      function fetchFromOKX(baseCoin) {
+        var instId = encodeURIComponent(baseCoin + '-USDT');
+        var klineUrl = 'https://www.okx.com/api/v5/market/candles?instId=' + instId + '&bar=4H&limit=60';
+        var tickerUrl = 'https://www.okx.com/api/v5/market/ticker?instId=' + instId;
+
+        return Promise.all([fetch(klineUrl), fetch(tickerUrl)])
+          .then(function (responses) {
+            if (!responses[0].ok || !responses[1].ok) {
+              throw new Error('OKX HTTP error');
+            }
+            return Promise.all([responses[0].json(), responses[1].json()]);
+          })
+          .then(function (data) {
+            var kJson = data[0];
+            var tJson = data[1];
+            if (!kJson || kJson.code !== '0' || !Array.isArray(kJson.data) || kJson.data.length < 20) {
+              throw new Error('OKX empty klines');
+            }
+            var rawList = kJson.data.slice().reverse();
+            var candles = [];
+            for (var i = 0; i < rawList.length; i++) {
+              var row = rawList[i];
+              candles.push({
+                time: Number(row[0]),
+                open: Number(row[1]),
+                high: Number(row[2]),
+                low: Number(row[3]),
+                close: Number(row[4]),
+                volume: Number(row[5])
+              });
+            }
+
+            var lastClose = candles[candles.length - 1].close;
+            var tItem = (tJson && tJson.code === '0' && tJson.data && tJson.data[0]) ? tJson.data[0] : null;
+            var open24 = tItem && Number(tItem.open24h) > 0 ? Number(tItem.open24h) : lastClose;
+            var lastP = tItem ? Number(tItem.last) : lastClose;
+            var pcnt = open24 > 0 ? ((lastP - open24) / open24) * 100 : 0;
+
+            return {
+              source: 'OKX PUBLIC API',
+              candles: candles,
+              ticker: {
+                lastPrice: lastP,
+                price24hPcnt: pcnt,
+                high24h: tItem ? Number(tItem.high24h) : getMaxHigh(candles.slice(-6)),
+                low24h: tItem ? Number(tItem.low24h) : getMinLow(candles.slice(-6)),
+                volume24h: tItem ? Number(tItem.volCcy24h) : 0
+              }
+            };
+          });
+      }
+
+      function fetchFromKuCoin(baseCoin) {
+        var kcSym = encodeURIComponent(baseCoin + '-USDT');
+        var klineUrl = 'https://api.kucoin.com/api/v1/market/candles?type=4hour&symbol=' + kcSym;
+        var tickerUrl = 'https://api.kucoin.com/api/v1/market/stats?symbol=' + kcSym;
+
+        return Promise.all([fetch(klineUrl), fetch(tickerUrl)])
+          .then(function (responses) {
+            if (!responses[0].ok || !responses[1].ok) {
+              throw new Error('KuCoin HTTP error');
+            }
+            return Promise.all([responses[0].json(), responses[1].json()]);
+          })
+          .then(function (data) {
+            var kJson = data[0];
+            var tJson = data[1];
+            if (!kJson || kJson.code !== '200000' || !Array.isArray(kJson.data) || kJson.data.length < 20) {
+              throw new Error('KuCoin empty klines');
+            }
+            var rawList = kJson.data.slice(0, 60).reverse();
+            var candles = [];
+            for (var i = 0; i < rawList.length; i++) {
+              var row = rawList[i];
+              candles.push({
+                time: Number(row[0]) * 1000,
+                open: Number(row[1]),
+                close: Number(row[2]),
+                high: Number(row[3]),
+                low: Number(row[4]),
+                volume: Number(row[5])
+              });
+            }
+
+            var lastClose = candles[candles.length - 1].close;
+            var tItem = (tJson && tJson.code === '200000' && tJson.data) ? tJson.data : null;
+
+            return {
+              source: 'KUCOIN PUBLIC API',
+              candles: candles,
+              ticker: {
+                lastPrice: tItem && tItem.last ? Number(tItem.last) : lastClose,
+                price24hPcnt: tItem && tItem.changeRate ? Number(tItem.changeRate) * 100 : 0,
+                high24h: tItem && tItem.high ? Number(tItem.high) : getMaxHigh(candles.slice(-6)),
+                low24h: tItem && tItem.low ? Number(tItem.low) : getMinLow(candles.slice(-6)),
+                volume24h: tItem && tItem.volValue ? Number(tItem.volValue) : 0
+              }
+            };
+          });
+      }
+
+      function fetchFromGate(baseCoin) {
+        var gtSym = encodeURIComponent(baseCoin + '_USDT');
+        var klineUrl = 'https://api.gateio.ws/api/v4/spot/candlesticks?currency_pair=' + gtSym + '&interval=4h&limit=60';
+        var tickerUrl = 'https://api.gateio.ws/api/v4/spot/tickers?currency_pair=' + gtSym;
+
+        return Promise.all([fetch(klineUrl), fetch(tickerUrl)])
+          .then(function (responses) {
+            if (!responses[0].ok || !responses[1].ok) {
+              throw new Error('Gate.io HTTP error');
+            }
+            return Promise.all([responses[0].json(), responses[1].json()]);
+          })
+          .then(function (data) {
+            var kJson = data[0];
+            var tJson = data[1];
+            if (!Array.isArray(kJson) || kJson.length < 20) {
+              throw new Error('Gate.io empty klines');
+            }
+            var candles = [];
+            for (var i = 0; i < kJson.length; i++) {
+              var row = kJson[i];
+              candles.push({
+                time: Number(row[0]) * 1000,
+                volume: Number(row[1]),
+                close: Number(row[2]),
+                high: Number(row[3]),
+                low: Number(row[4]),
+                open: Number(row[5])
+              });
+            }
+
+            var lastClose = candles[candles.length - 1].close;
+            var tItem = (Array.isArray(tJson) && tJson[0]) ? tJson[0] : null;
+
+            return {
+              source: 'GATE.IO PUBLIC API',
+              candles: candles,
+              ticker: {
+                lastPrice: tItem && tItem.last ? Number(tItem.last) : lastClose,
+                price24hPcnt: tItem && tItem.change_percentage ? Number(tItem.change_percentage) : 0,
+                high24h: tItem && tItem.high_24h ? Number(tItem.high_24h) : getMaxHigh(candles.slice(-6)),
+                low24h: tItem && tItem.low_24h ? Number(tItem.low_24h) : getMinLow(candles.slice(-6)),
+                volume24h: tItem && tItem.quote_volume ? Number(tItem.quote_volume) : 0
+              }
+            };
+          });
+      }
+
+      function fetchMarketData(baseCoin) {
+        var symbol = baseCoin + 'USDT';
+        return fetchFromBybit(symbol)
+          .catch(function () {
+            return fetchFromBinanceDomain('https://data-api.binance.vision', 'BINANCE VISION PUBLIC API', symbol);
+          })
+          .catch(function () {
+            return fetchFromBinanceDomain('https://api.binance.com', 'BINANCE SPOT PUBLIC API', symbol);
+          })
+          .catch(function () {
+            return fetchFromOKX(baseCoin);
+          })
+          .catch(function () {
+            return fetchFromKuCoin(baseCoin);
+          })
+          .catch(function () {
+            return fetchFromGate(baseCoin);
+          });
+      }
+
+      function calculateATR(candles, period) {
+        var p = period || 14;
+        if (!candles || candles.length < 2) return 0;
+        var trs = [];
+        for (var i = 1; i < candles.length; i++) {
+          var curr = candles[i];
+          var prevClose = candles[i - 1].close;
+          var tr = Math.max(
+            curr.high - curr.low,
+            Math.abs(curr.high - prevClose),
+            Math.abs(curr.low - prevClose)
+          );
+          trs.push(tr);
+        }
+        var slice = trs.slice(-p);
+        if (!slice.length) return 0;
+        var sum = 0;
+        for (var j = 0; j < slice.length; j++) {
+          sum += slice[j];
+        }
+        return sum / slice.length;
+      }
+
+      function computeSwingPlan(baseCoin, candles, ticker) {
+        var lastPrice = (ticker && ticker.lastPrice > 0) ? ticker.lastPrice : candles[candles.length - 1].close;
+        var atr = calculateATR(candles, 14) || lastPrice * 0.015;
+        var atrPct = (atr / lastPrice) * 100;
+
+        var recent36 = candles.slice(-36);
+        var recent18 = candles.slice(-18);
+
+        var macroHigh = getMaxHigh(recent36);
+        var macroLow = getMinLow(recent36);
+        var swingHigh = getMaxHigh(recent18);
+        var swingLow = getMinLow(recent18);
+
+        var sumClose = 0;
+        for (var i = 0; i < recent18.length; i++) {
+          sumClose += recent18[i].close;
+        }
+        var emaMid = recent18.length > 0 ? sumClose / recent18.length : lastPrice;
+        var rangeSpan = Math.max(swingHigh - swingLow, atr * 2);
+        var rangePosition = (lastPrice - swingLow) / rangeSpan;
+
+        var isBearish = (lastPrice < emaMid && rangePosition < 0.55) || (ticker && ticker.price24hPcnt < -2.2);
+
+        var volRegime = 'MODERATE';
+        var rbLength = 12;
+        var rbN = 18;
+        var rbP = 7;
+        var rbK = 1;
+        var volNote = 'Normal 4H volatility (' + atrPct.toFixed(2) + '% ATR) — balanced 1H/4H swing parameters.';
+
+        if (atrPct >= 3.2) {
+          volRegime = 'HIGH';
+          rbLength = 14;
+          rbN = 16;
+          rbP = 6;
+          rbK = 1;
+          volNote = 'High 4H volatility (' + atrPct.toFixed(2) + '% ATR) — Length raised to 14 to filter extreme liquidation wicks.';
+        } else if (atrPct <= 1.2) {
+          volRegime = 'LOW';
+          rbLength = 10;
+          rbN = 20;
+          rbP = 8;
+          rbK = 2;
+          volNote = 'Low 4H volatility (' + atrPct.toFixed(2) + '% ATR) — K=2 recommended to confirm double-retest holds.';
+        }
+
+        var bearZoneLow = Math.max(lastPrice + atr * 0.65, swingLow + rangeSpan * 0.48);
+        var bearZoneHigh = Math.min(macroHigh, bearZoneLow + atr * 0.85);
+        if (bearZoneHigh <= bearZoneLow) {
+          bearZoneHigh = bearZoneLow + atr * 0.6;
+        }
+        var bearEntry = (bearZoneLow + bearZoneHigh) / 2;
+        var bearSL = bearZoneHigh + atr * 0.75;
+        var bearRisk = Math.max(bearSL - bearEntry, atr * 0.5);
+        var bearTP1 = Math.min(swingLow, bearEntry - bearRisk * 1.5);
+        var bearTP2 = Math.min(macroLow - atr * 0.35, bearEntry - bearRisk * 2.6);
+        var bearRR = Math.abs(bearEntry - bearTP2) / bearRisk;
+
+        var bullZoneHigh = Math.min(lastPrice - atr * 0.35, swingLow + atr * 0.45);
+        if (bullZoneHigh >= lastPrice) {
+          bullZoneHigh = lastPrice - atr * 0.3;
+        }
+        var bullZoneLow = Math.max(macroLow * 0.96, bullZoneHigh - atr * 0.85);
+        if (bullZoneLow >= bullZoneHigh) {
+          bullZoneLow = bullZoneHigh - atr * 0.5;
+        }
+        var bullEntry = (bullZoneLow + bullZoneHigh) / 2;
+        var bullSL = bullZoneLow - atr * 0.75;
+        var bullRisk = Math.max(bullEntry - bullSL, atr * 0.5);
+        var bullTP1 = Math.max(emaMid, bullEntry + bullRisk * 1.5);
+        var bullTP2 = Math.max(swingHigh, bullEntry + bullRisk * 2.6);
+        var bullRR = Math.abs(bullTP2 - bullEntry) / bullRisk;
+
+        var shortScenario = {
+          direction: 'SHORT',
+          badge: isBearish ? 'PRIMARY // TREND-FOLLOWING' : 'SECONDARY // FADE RALLY',
+          title: 'Bearish R&B Continuation (Sell on Retest)',
+          zoneLow: bearZoneLow,
+          zoneHigh: bearZoneHigh,
+          entry: bearEntry,
+          sl: bearSL,
+          tp1: bearTP1,
+          tp2: bearTP2,
+          rr: bearRR,
+          triggerText: 'Wait for a relief bounce into supply zone $' + formatPrice(bearZoneLow) + '–$' + formatPrice(bearZoneHigh) + ', then confirm a 1H Bearish R&B "Break" close or 15m FVG rejection.'
+        };
+
+        var longScenario = {
+          direction: 'LONG',
+          badge: !isBearish ? 'PRIMARY // TREND-FOLLOWING' : 'SECONDARY // SWEEP REVERSAL',
+          title: 'Bullish R&B Reclaim (Buy on Retest)',
+          zoneLow: bullZoneLow,
+          zoneHigh: bullZoneHigh,
+          entry: bullEntry,
+          sl: bullSL,
+          tp1: bullTP1,
+          tp2: bullTP2,
+          rr: bullRR,
+          triggerText: 'Wait for a liquidity sweep into $' + formatPrice(bullZoneLow) + '–$' + formatPrice(bullZoneHigh) + ', then confirm a 1H Bullish R&B "Break" + 15m FVG entry.'
+        };
+
+        return {
+          symbol: baseCoin + 'USDT',
+          lastPrice: lastPrice,
+          atr: atr,
+          atrPct: atrPct,
+          swingHigh: swingHigh,
+          swingLow: swingLow,
+          macroHigh: macroHigh,
+          macroLow: macroLow,
+          isBearish: isBearish,
+          volRegime: volRegime,
+          volNote: volNote,
+          rbSettings: {
+            length: rbLength,
+            n: rbN,
+            p: rbP,
+            k: rbK
+          },
+          scenario1: isBearish ? shortScenario : longScenario,
+          scenario2: isBearish ? longScenario : shortScenario
+        };
+      }
+
+      function renderQuickPills() {
+        var container = document.getElementById('quick-pills');
+        if (!container) return;
+        var html = '';
+        for (var i = 0; i < POPULAR_COINS.length; i++) {
+          var c = POPULAR_COINS[i];
+          var isActive = appState.baseCoin === c;
+          var cls = isActive
+            ? 'border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold text-vintage-bg'
+            : 'border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-0.5 font-mono text-[11px] font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg';
+          html += '<button type="button" data-coin="' + c + '" class="' + cls + '">' + c + '</button>';
+        }
+        container.innerHTML = html;
+      }
+
+      function renderMarketMetrics() {
+        var strip = document.getElementById('market-metrics-strip');
+        var plan = appState.plan;
+        var ticker = appState.ticker;
+        if (!strip || !plan) return;
+
+        var chg = ticker ? ticker.price24hPcnt : 0;
+        var chgSign = chg >= 0 ? '+' : '';
+        var chgColor = chg >= 0 ? 'text-vintage-bull' : 'text-vintage-bear';
+
+        var items = [
+          { label: plan.symbol + ' PRICE', val: '$' + formatPrice(plan.lastPrice), sub: chgSign + chg.toFixed(2) + '% (24H)', subClass: chgColor },
+          { label: '4H SWING HIGH', val: '$' + formatPrice(plan.swingHigh), sub: 'Last 18 Candles', subClass: 'text-vintage-muted' },
+          { label: '4H SWING LOW', val: '$' + formatPrice(plan.swingLow), sub: 'Last 18 Candles', subClass: 'text-vintage-muted' },
+          { label: '4H ATR (14)', val: '$' + formatPrice(plan.atr), sub: plan.atrPct.toFixed(2) + '% / Candle', subClass: 'text-vintage-muted' },
+          { label: 'MARKET BIAS', val: plan.isBearish ? 'BEARISH' : 'BULLISH', sub: 'EMA-18 & Range Filter', subClass: plan.isBearish ? 'text-vintage-bear' : 'text-vintage-bull' },
+          { label: 'SCENARIO 1 R:R', val: '1 : ' + plan.scenario1.rr.toFixed(2), sub: plan.scenario1.direction + ' TP2 Target', subClass: 'text-vintage-ink' }
+        ];
+
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          html += '<div class="border-[1.5px] border-vintage-ink bg-vintage-bg p-2.5">' +
+            '<div class="font-mono text-[10px] font-bold uppercase text-vintage-muted">' + it.label + '</div>' +
+            '<div class="mt-1 font-mono text-sm font-bold text-vintage-ink tabular-nums">' + it.val + '</div>' +
+            '<div class="mt-0.5 font-mono text-[11px] font-semibold ' + it.subClass + ' tabular-nums">' + it.sub + '</div>' +
+            '</div>';
+        }
+        strip.innerHTML = html;
+      }
+
+      function renderRBSettings() {
+        var grid = document.getElementById('rb-settings-grid');
+        var badge = document.getElementById('atr-regime-badge');
+        var note = document.getElementById('volatility-profile-note');
+        var plan = appState.plan;
+        if (!grid || !plan) return;
+
+        if (badge) badge.textContent = 'VOLATILITY: ' + plan.volRegime;
+        if (note) note.textContent = plan.volNote;
+
+        var s = plan.rbSettings;
+        var boxes = [
+          { name: 'LENGTH', val: s.length, desc: 'Pivot Sensitivity' },
+          { name: 'MAX BARS (N)', val: s.n, desc: 'Break Window' },
+          { name: 'RETEST GAP (P)', val: s.p, desc: 'Bars Between Retests' },
+          { name: 'RETESTS (K)', val: s.k, desc: 'Required Touches' }
+        ];
+
+        var html = '';
+        for (var i = 0; i < boxes.length; i++) {
+          var b = boxes[i];
+          html += '<div class="border-[1.5px] border-vintage-ink bg-vintage-card p-2.5">' +
+            '<div class="font-mono text-[10px] font-bold uppercase text-vintage-muted">' + b.name + '</div>' +
+            '<div class="mt-1 font-mono text-lg font-bold text-vintage-ink tabular-nums">' + b.val + '</div>' +
+            '<div class="font-mono text-[10px] text-vintage-muted">' + b.desc + '</div>' +
+            '</div>';
+        }
+        grid.innerHTML = html;
+      }
+
+      function renderScenarioCards() {
+        var plan = appState.plan;
+        if (!plan) return;
+
+        var list = [
+          { num: 1, data: plan.scenario1, containerId: 'scenario-1-card' },
+          { num: 2, data: plan.scenario2, containerId: 'scenario-2-card' }
+        ];
+
+        for (var i = 0; i < list.length; i++) {
+          var item = list[i];
+          var sc = item.data;
+          var isSelected = appState.activeChartScenario === item.num;
+          var dirColor = sc.direction === 'LONG' ? 'bg-vintage-bull text-white' : 'bg-vintage-bear text-white';
+          var borderClass = isSelected ? 'vintage-box bg-vintage-card ring-2 ring-vintage-ink' : 'vintage-box bg-vintage-bg';
+
+          var el = document.getElementById(item.containerId);
+          if (!el) continue;
+
+          el.innerHTML =
+            '<div class="' + borderClass + ' p-4 sm:p-5">' +
+              '<div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-vintage-ink pb-2.5">' +
+                '<div class="flex flex-wrap items-center gap-1.5">' +
+                  '<span class="border-[1.5px] border-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase ' + dirColor + '">' +
+                    'SCENARIO ' + item.num + ' // ' + sc.direction +
+                  '</span>' +
+                  '<span class="border-[1.5px] border-vintage-ink bg-vintage-panel px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink">' +
+                    sc.badge +
+                  '</span>' +
+                '</div>' +
+                '<button type="button" data-select-scen="' + item.num + '" class="border-[1.5px] border-vintage-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase ' + (isSelected ? 'bg-vintage-ink text-vintage-bg' : 'bg-vintage-panel text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg') + '">' +
+                  (isSelected ? 'ACTIVE ON CHART' : 'PLOT ON CHART') +
+                '</button>' +
+              '</div>' +
+              '<h3 class="font-mono text-sm font-bold text-vintage-ink">' + sc.title + '</h3>' +
+              '<p class="mt-1 text-xs leading-relaxed text-vintage-muted">' + sc.triggerText + '</p>' +
+              '<div class="mt-3 grid grid-cols-2 gap-2 font-mono text-xs sm:grid-cols-3">' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
+                  '<div class="text-[10px] font-bold text-vintage-muted">RETEST ZONE</div>' +
+                  '<div class="mt-0.5 font-bold text-vintage-ink tabular-nums">$' + formatPrice(sc.zoneLow) + '–' + formatPrice(sc.zoneHigh) + '</div>' +
+                '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
+                  '<div class="text-[10px] font-bold text-vintage-muted">ENTRY TRIGGER</div>' +
+                  '<div class="mt-0.5 font-bold text-vintage-ink tabular-nums">$' + formatPrice(sc.entry) + '</div>' +
+                '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
+                  '<div class="text-[10px] font-bold text-vintage-bear">INVALIDATION (SL)</div>' +
+                  '<div class="mt-0.5 font-bold text-vintage-bear tabular-nums">$' + formatPrice(sc.sl) + '</div>' +
+                '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
+                  '<div class="text-[10px] font-bold text-vintage-bull">TARGET TP1</div>' +
+                  '<div class="mt-0.5 font-bold text-vintage-bull tabular-nums">$' + formatPrice(sc.tp1) + '</div>' +
+                '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
+                  '<div class="text-[10px] font-bold text-vintage-bull">TARGET TP2</div>' +
+                  '<div class="mt-0.5 font-bold text-vintage-bull tabular-nums">$' + formatPrice(sc.tp2) + '</div>' +
+                '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
+                  '<div class="text-[10px] font-bold text-vintage-muted">ESTIMATED R:R</div>' +
+                  '<div class="mt-0.5 font-bold text-vintage-ink tabular-nums">1 : ' + sc.rr.toFixed(2) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+      }
+
+      function renderCandlestickChart() {
+        var svg = document.getElementById('candlestick-svg');
+        var titleEl = document.getElementById('chart-title');
+        var biasBadge = document.getElementById('chart-bias-badge');
+        var btn1 = document.getElementById('btn-chart-scen1');
+        var btn2 = document.getElementById('btn-chart-scen2');
+        var plan = appState.plan;
+        var pal = THEME_PALETTES[appState.theme] || THEME_PALETTES.vintage;
+
+        if (!svg || !plan || !appState.candles.length) return;
+
+        if (titleEl) {
+          titleEl.textContent = '4H STRUCTURE VS R&B ZONES // ' + plan.symbol;
+        }
+        if (biasBadge) {
+          biasBadge.textContent = plan.isBearish ? 'BEARISH BIAS' : 'BULLISH BIAS';
+        }
+
+        if (btn1 && btn2) {
+          var activeCls = 'border-[1.5px] border-vintage-ink bg-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-bg transition';
+          var inactiveCls = 'border-[1.5px] border-vintage-ink bg-vintage-panel px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-bg transition';
+          btn1.className = appState.activeChartScenario === 1 ? activeCls : inactiveCls;
+          btn2.className = appState.activeChartScenario === 2 ? activeCls : inactiveCls;
+        }
+
+        var visibleCandles = appState.candles.slice(-45);
+        var sc = appState.activeChartScenario === 1 ? plan.scenario1 : plan.scenario2;
+
+        var allPrices = [sc.zoneLow, sc.zoneHigh, sc.entry, sc.sl, sc.tp1, sc.tp2];
+        for (var i = 0; i < visibleCandles.length; i++) {
+          allPrices.push(visibleCandles[i].high);
+          allPrices.push(visibleCandles[i].low);
+        }
+
+        var rawMin = Math.min.apply(null, allPrices);
+        var rawMax = Math.max.apply(null, allPrices);
+        var pad = (rawMax - rawMin) * 0.08 || rawMax * 0.01;
+        var minP = rawMin - pad;
+        var maxP = rawMax + pad;
+        var spanP = Math.max(maxP - minP, 1e-8);
+
+        var W = 820;
+        var H = 380;
+        var padLeft = 18;
+        var padRight = 104;
+        var padTop = 36;
+        var padBottom = 30;
+        var plotW = W - padLeft - padRight;
+        var plotH = H - padTop - padBottom;
+
+        function priceToY(p) {
+          return padTop + ((maxP - p) / spanP) * plotH;
+        }
+
+        var out = '';
+
+        var gridSteps = 5;
+        for (var g = 0; g <= gridSteps; g++) {
+          var ratio = g / gridSteps;
+          var gy = padTop + ratio * plotH;
+          var gp = maxP - ratio * spanP;
+          out += '<line x1="' + padLeft + '" y1="' + gy.toFixed(1) + '" x2="' + (W - padRight) + '" y2="' + gy.toFixed(1) + '" stroke="' + pal.grid + '" stroke-width="1" stroke-dasharray="3,3" />';
+          out += '<text x="' + (W - padRight + 8) + '" y="' + (gy + 4).toFixed(1) + '" fill="' + pal.muted + '" font-family="Space Mono, monospace" font-size="10" font-weight="700">$' + formatPrice(gp) + '</text>';
+        }
+
+        var yZoneTop = priceToY(Math.max(sc.zoneLow, sc.zoneHigh));
+        var yZoneBot = priceToY(Math.min(sc.zoneLow, sc.zoneHigh));
+        var zoneH = Math.max(yZoneBot - yZoneTop, 6);
+        out += '<rect x="' + padLeft + '" y="' + yZoneTop.toFixed(1) + '" width="' + plotW + '" height="' + zoneH.toFixed(1) + '" fill="' + pal.ink + '" fill-opacity="' + pal.zoneOpacity + '" />';
+        out += '<line x1="' + padLeft + '" y1="' + yZoneTop.toFixed(1) + '" x2="' + (W - padRight) + '" y2="' + yZoneTop.toFixed(1) + '" stroke="' + pal.ink + '" stroke-width="1.2" stroke-dasharray="5,4" />';
+        out += '<line x1="' + padLeft + '" y1="' + (yZoneTop + zoneH).toFixed(1) + '" x2="' + (W - padRight) + '" y2="' + (yZoneTop + zoneH).toFixed(1) + '" stroke="' + pal.ink + '" stroke-width="1.2" stroke-dasharray="5,4" />';
+
+        var stepX = plotW / visibleCandles.length;
+        var candleW = Math.max(Math.min(stepX * 0.64, 12), 4);
+
+        for (var cIdx = 0; cIdx < visibleCandles.length; cIdx++) {
+          var c = visibleCandles[cIdx];
+          var cx = padLeft + cIdx * stepX + stepX / 2;
+          var yHigh = priceToY(c.high);
+          var yLow = priceToY(c.low);
+          var yOpen = priceToY(c.open);
+          var yClose = priceToY(c.close);
+          var isBull = c.close >= c.open;
+          var bodyTop = Math.min(yOpen, yClose);
+          var bodyH = Math.max(Math.abs(yClose - yOpen), 1.8);
+          var fillCol = isBull ? pal.bull : pal.bear;
+
+          if (cIdx > 0 && cIdx % 9 === 0) {
+            out += '<line x1="' + cx.toFixed(1) + '" y1="' + padTop + '" x2="' + cx.toFixed(1) + '" y2="' + (H - padBottom) + '" stroke="' + pal.grid + '" stroke-width="1" stroke-dasharray="2,3" />';
+            var dObj = new Date(c.time);
+            var lbl = padZero(dObj.getUTCDate()) + '/' + padZero(dObj.getUTCMonth() + 1) + ' ' + padZero(dObj.getUTCHours()) + 'h';
+            out += '<text x="' + cx.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + pal.muted + '" font-family="Space Mono, monospace" font-size="9" font-weight="700">' + lbl + '</text>';
+          }
+
+          out += '<g data-candle-idx="' + cIdx + '" style="cursor:crosshair;">';
+          out += '<rect x="' + (cx - stepX / 2).toFixed(1) + '" y="' + padTop + '" width="' + stepX.toFixed(1) + '" height="' + plotH + '" fill="transparent" />';
+          out += '<line x1="' + cx.toFixed(1) + '" y1="' + yHigh.toFixed(1) + '" x2="' + cx.toFixed(1) + '" y2="' + yLow.toFixed(1) + '" stroke="' + pal.ink + '" stroke-width="1.1" />';
+          out += '<rect x="' + (cx - candleW / 2).toFixed(1) + '" y="' + bodyTop.toFixed(1) + '" width="' + candleW.toFixed(1) + '" height="' + bodyH.toFixed(1) + '" fill="' + fillCol + '" stroke="' + pal.ink + '" stroke-width="0.9" />';
+          out += '</g>';
+        }
+
+        function drawHorizontalLevel(price, color, dash, tagText) {
+          var ly = priceToY(price);
+          if (ly < padTop - 4 || ly > H - padBottom + 4) return '';
+          var dashAttr = dash ? ' stroke-dasharray="' + dash + '"' : '';
+          var tagY = Math.max(padTop, Math.min(H - padBottom - 16, ly - 8));
+          return '<line x1="' + padLeft + '" y1="' + ly.toFixed(1) + '" x2="' + (W - padRight) + '" y2="' + ly.toFixed(1) + '" stroke="' + color + '" stroke-width="1.6"' + dashAttr + ' />' +
+            '<rect x="' + (W - padRight + 4) + '" y="' + tagY.toFixed(1) + '" width="96" height="16" fill="' + color + '" stroke="' + pal.ink + '" stroke-width="1" />' +
+            '<text x="' + (W - padRight + 8) + '" y="' + (tagY + 11).toFixed(1) + '" fill="' + pal.tagText + '" font-family="Space Mono, monospace" font-size="9" font-weight="700">' + tagText + '</text>';
+        }
+
+        var slLineColor = appState.theme === 'bw' ? pal.muted : pal.bear;
+        out += drawHorizontalLevel(sc.entry, pal.ink, '', 'ENT $' + formatPrice(sc.entry));
+        out += drawHorizontalLevel(sc.sl, slLineColor, '3,2', 'SL  $' + formatPrice(sc.sl));
+        out += drawHorizontalLevel(sc.tp1, pal.bull, '5,3', 'TP1 $' + formatPrice(sc.tp1));
+        out += drawHorizontalLevel(sc.tp2, pal.bull, '', 'TP2 $' + formatPrice(sc.tp2));
+
+        out += '<rect x="' + padLeft + '" y="' + padTop + '" width="' + plotW + '" height="' + plotH + '" fill="none" stroke="' + pal.ink + '" stroke-width="1.5" />';
+
+        svg.innerHTML = out;
+      }
+
+      function renderPositionCalculator() {
+        var outEl = document.getElementById('position-calc-output');
+        var labelEl = document.getElementById('calc-active-scen-label');
+        var capEl = document.getElementById('input-capital');
+        var riskEl = document.getElementById('input-risk-pct');
+        var plan = appState.plan;
+        if (!outEl || !plan) return;
+
+        var sc = appState.activeChartScenario === 1 ? plan.scenario1 : plan.scenario2;
+        if (labelEl) {
+          labelEl.textContent = 'SCENARIO ' + appState.activeChartScenario + ' (' + sc.direction + ')';
+        }
+
+        var capital = Math.max(Number(capEl ? capEl.value : 1000) || 0, 0);
+        var riskPct = Math.max(Number(riskEl ? riskEl.value : 1.5) || 0, 0);
+        var riskUsd = capital * (riskPct / 100);
+        var slDistPct = Math.abs(sc.entry - sc.sl) / Math.max(sc.entry, 1e-8);
+        var positionUsdt = slDistPct > 0 ? riskUsd / slDistPct : 0;
+        var estProfitTp2 = riskUsd * sc.rr;
+
+        outEl.innerHTML =
+          '<div>' +
+            '<div class="text-[10px] font-bold text-vintage-muted">RISK ($)</div>' +
+            '<div class="mt-0.5 text-sm font-bold text-vintage-bear tabular-nums">$' + riskUsd.toFixed(2) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="text-[10px] font-bold text-vintage-muted">POSITION SIZE</div>' +
+            '<div class="mt-0.5 text-sm font-bold text-vintage-ink tabular-nums">$' + positionUsdt.toFixed(0) + '</div>' +
+          '</div>' +
+          '<div>' +
+            '<div class="text-[10px] font-bold text-vintage-muted">TP2 PROFIT</div>' +
+            '<div class="mt-0.5 text-sm font-bold text-vintage-bull tabular-nums">+$' + estProfitTp2.toFixed(2) + '</div>' +
+          '</div>';
+      }
+
+      function getTradingSessions() {
+        var plan = appState.plan;
+        var sym = plan ? plan.symbol : 'BTCUSDT';
+        var z1 = plan ? '$' + formatPrice(plan.scenario1.zoneLow) + '–$' + formatPrice(plan.scenario1.zoneHigh) : 'primary retest zone';
+        var z2 = plan ? '$' + formatPrice(plan.scenario2.zoneLow) + '–$' + formatPrice(plan.scenario2.zoneHigh) : 'lower demand zone';
+        var pal = THEME_PALETTES[appState.theme] || THEME_PALETTES.vintage;
+
+        return [
+          {
+            id: 'daily-close',
+            name: 'Daily Candle Close (Rollover)',
+            wibLabel: '07:00 – 07:30',
+            utcLabel: '00:00 – 00:30',
+            startMinWib: 420,
+            endMinWib: 450,
+            color: pal.sessionBg[0],
+            textColor: pal.sessionText,
+            watchNote: 'Avoid entering right before daily close; let the new 4H candle establish direction on ' + sym + '.',
+            checklist: [
+              'Review Daily & 4H candle close structure on ' + sym,
+              'Avoid rollover spread spikes before placing orders',
+              'Mark fresh 4H swing high/low levels'
+            ]
+          },
+          {
+            id: 'london-open',
+            name: 'London Session Open',
+            wibLabel: '14:00 – 17:00',
+            utcLabel: '07:00 – 10:00',
+            startMinWib: 840,
+            endMinWib: 1020,
+            color: pal.sessionBg[1],
+            textColor: pal.sessionText,
+            watchNote: 'First major liquidity injection; watch for retest taps into ' + z1 + ' or liquidity sweeps at ' + z2 + '.',
+            checklist: [
+              'Monitor price reaction upon tapping ' + z1,
+              'Drop to 15m timeframe for FVG / Market Structure Shift confirmation',
+              'Never front-run the dashed retest line before a confirmed close'
+            ]
+          },
+          {
+            id: 'ny-open',
+            name: 'New York Session Open',
+            wibLabel: '19:30 – 22:00',
+            utcLabel: '12:30 – 15:00',
+            startMinWib: 1170,
+            endMinWib: 1320,
+            color: pal.sessionBg[2],
+            textColor: pal.sessionText,
+            watchNote: 'Peak volatility and highest-probability window for a confirmed 1H/4H LuxAlgo R&B "Break" close.',
+            checklist: [
+              'Verify solid "Break" trigger on LuxAlgo R&B (1H/4H)',
+              'Place Stop Loss beyond retest wick extreme + ATR buffer',
+              'Set scaled Take Profit limit orders at TP1 and TP2'
+            ]
+          }
+        ];
+      }
+
+      function formatMinutesClock(minWib, tz) {
+        var m = ((minWib % 1440) + 1440) % 1440;
+        if (tz === 'UTC') {
+          m = (m - 420 + 1440) % 1440;
+        }
+        var hh = Math.floor(m / 60);
+        var mm = m % 60;
+        return padZero(hh) + ':' + padZero(mm);
+      }
+
+      function renderTimelineAndSchedule() {
+        var tz = appState.primaryTimezone;
+        var curWib = appState.currentMinutesWib;
+        var sessions = getTradingSessions();
+
+        var pill = document.getElementById('active-tz-pill');
+        var btnWib = document.getElementById('btn-tz-wib');
+        var btnUtc = document.getElementById('btn-tz-utc');
+        var readout = document.getElementById('formatted-time-readout');
+        var marker = document.getElementById('timeline-marker');
+        var markerTag = document.getElementById('marker-time-tag');
+        var scrubber = document.getElementById('time-scrubber');
+        var tablePair = document.getElementById('table-pair-label');
+
+        if (pill) pill.textContent = tz === 'WIB' ? 'REF: UTC+7 (WIB)' : 'REF: UTC';
+        if (tablePair && appState.plan) tablePair.textContent = appState.plan.symbol;
+
+        var activeBtnCls = 'border-[1.5px] border-vintage-ink bg-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-bg transition';
+        var inactiveBtnCls = 'border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition';
+        if (btnWib) btnWib.className = tz === 'WIB' ? activeBtnCls : inactiveBtnCls;
+        if (btnUtc) btnUtc.className = tz === 'UTC' ? activeBtnCls : inactiveBtnCls;
+
+        var wibStr = formatMinutesClock(curWib, 'WIB');
+        var utcStr = formatMinutesClock(curWib, 'UTC');
+        if (readout) {
+          readout.textContent = tz === 'WIB'
+            ? wibStr + ' UTC+7 · ' + utcStr + ' UTC'
+            : utcStr + ' UTC · ' + wibStr + ' UTC+7';
+        }
+
+        var pct = (curWib / 1440) * 100;
+        if (marker) marker.style.left = pct.toFixed(2) + '%';
+        if (markerTag) markerTag.textContent = tz === 'WIB' ? wibStr + ' WIB' : utcStr + ' UTC';
+        if (scrubber) scrubber.value = String(curWib);
+
+        var gridEl = document.getElementById('timeline-grid');
+        if (gridEl && !gridEl.innerHTML) {
+          var gHtml = '';
+          for (var h = 0; h < 24; h++) {
+            gHtml += '<div class="border-r border-vintage-ink/20 h-full"></div>';
+          }
+          gridEl.innerHTML = gHtml;
+        }
+
+        var blocksEl = document.getElementById('timeline-blocks');
+        if (blocksEl) {
+          var bHtml = '';
+          for (var i = 0; i < sessions.length; i++) {
+            var s = sessions[i];
+            var leftPct = (s.startMinWib / 1440) * 100;
+            var widthPct = Math.max(((s.endMinWib - s.startMinWib) / 1440) * 100, 3.2);
+            var isNow = curWib >= s.startMinWib && curWib <= s.endMinWib;
+            bHtml += '<button type="button" data-session-start="' + s.startMinWib + '" ' +
+              'style="left:' + leftPct.toFixed(2) + '%;width:' + widthPct.toFixed(2) + '%;background-color:' + s.color + ';color:' + s.textColor + ';" ' +
+              'class="absolute top-1.5 bottom-1.5 flex items-center justify-center border border-vintage-ink px-1 font-mono text-[10px] font-bold truncate ' + (isNow ? 'ring-2 ring-vintage-ink' : 'opacity-90 hover:opacity-100') + '">' +
+              s.name.split(' ')[0].toUpperCase() +
+              '</button>';
+          }
+          blocksEl.innerHTML = bHtml;
+        }
+
+        var labelsEl = document.getElementById('timeline-labels');
+        if (labelsEl) {
+          var marks = [0, 240, 420, 720, 840, 1170, 1439];
+          var lHtml = '';
+          for (var mIdx = 0; mIdx < marks.length; mIdx++) {
+            lHtml += '<span>' + formatMinutesClock(marks[mIdx], tz) + '</span>';
+          }
+          labelsEl.innerHTML = lHtml;
+        }
+
+        var statusStrip = document.getElementById('active-status-strip');
+        if (statusStrip) {
+          var stHtml = '';
+          for (var j = 0; j < sessions.length; j++) {
+            var ses = sessions[j];
+            var statusLabel = 'UPCOMING';
+            var statusCls = 'bg-vintage-panel text-vintage-ink';
+            if (curWib >= ses.startMinWib && curWib <= ses.endMinWib) {
+              statusLabel = 'ACTIVE NOW';
+              statusCls = 'bg-vintage-bull text-white';
+            } else if (curWib > ses.endMinWib) {
+              statusLabel = 'COMPLETED';
+              statusCls = 'bg-vintage-bg text-vintage-muted';
+            }
+            var timeDisplay = tz === 'WIB' ? ses.wibLabel + ' WIB' : ses.utcLabel + ' UTC';
+            stHtml += '<div data-session-start="' + ses.startMinWib + '" class="cursor-pointer border-[1.5px] border-vintage-ink bg-vintage-bg p-3 hover:bg-vintage-panel">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<span class="font-mono text-xs font-bold uppercase text-vintage-ink">' + ses.name + '</span>' +
+                '<span class="border border-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold ' + statusCls + '">' + statusLabel + '</span>' +
+              '</div>' +
+              '<div class="mt-1 font-mono text-xs font-bold text-vintage-muted tabular-nums">' + timeDisplay + '</div>' +
+              '</div>';
+          }
+          statusStrip.innerHTML = stHtml;
+        }
+
+        var tbody = document.getElementById('schedule-table-body');
+        if (tbody) {
+          var tHtml = '';
+          for (var k = 0; k < sessions.length; k++) {
+            var row = sessions[k];
+            var activeRow = curWib >= row.startMinWib && curWib <= row.endMinWib;
+            tHtml += '<tr class="' + (activeRow ? 'bg-vintage-panel font-semibold' : '') + '">' +
+              '<td class="border-r border-vintage-ink/30 p-3 font-mono font-bold text-vintage-ink">' + row.name + '</td>' +
+              '<td class="border-r border-vintage-ink/30 p-3 font-mono font-bold text-vintage-ink tabular-nums">' + row.wibLabel + '</td>' +
+              '<td class="border-r border-vintage-ink/30 p-3 font-mono text-vintage-muted tabular-nums">' + row.utcLabel + '</td>' +
+              '<td class="p-3 text-xs leading-relaxed text-vintage-ink">' + row.watchNote + '</td>' +
+              '</tr>';
+          }
+          tbody.innerHTML = tHtml;
+        }
+
+        var cardsEl = document.getElementById('session-cards-container');
+        if (cardsEl) {
+          var cHtml = '';
+          for (var sIdx = 0; sIdx < sessions.length; sIdx++) {
+            var card = sessions[sIdx];
+            var expanded = Boolean(appState.expandedSessionIds[card.id]);
+            cHtml += '<div class="border-[1.5px] border-vintage-ink bg-vintage-bg">' +
+              '<button type="button" data-toggle-session="' + card.id + '" class="flex w-full items-center justify-between p-3 text-left font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-panel">' +
+                '<span>' + card.name + ' (' + (tz === 'WIB' ? card.wibLabel + ' WIB' : card.utcLabel + ' UTC') + ')</span>' +
+                '<span>' + (expanded ? '[-]' : '[+]') + '</span>' +
+              '</button>';
+
+            if (expanded) {
+              cHtml += '<div class="space-y-2 border-t border-vintage-ink/30 p-3 text-xs">';
+              for (var cItem = 0; cItem < card.checklist.length; cItem++) {
+                var key = card.id + '-' + cItem;
+                var checked = Boolean(appState.checkedItems[key]);
+                cHtml += '<label class="flex cursor-pointer items-start gap-2">' +
+                  '<input type="checkbox" data-check-key="' + key + '" ' + (checked ? 'checked' : '') + ' class="mt-0.5 h-3.5 w-3.5 accent-vintage-ink" />' +
+                  '<span class="' + (checked ? 'line-through text-vintage-muted' : 'text-vintage-ink') + '">' + card.checklist[cItem] + '</span>' +
+                  '</label>';
+              }
+              cHtml += '</div>';
+            }
+            cHtml += '</div>';
+          }
+          cardsEl.innerHTML = cHtml;
+        }
+      }
+
+      function renderAll() {
+        renderQuickPills();
+        renderMarketMetrics();
+        renderRBSettings();
+        renderScenarioCards();
+        renderCandlestickChart();
+        renderPositionCalculator();
+        renderTimelineAndSchedule();
+      }
+
+      function loadCoinPlan(rawInput) {
+        var baseCoin = sanitizeBaseCoin(rawInput);
+        var inputEl = document.getElementById('coin-input');
+        var btnEl = document.getElementById('btn-generate');
+        var btnText = document.getElementById('btn-generate-text');
+        var sourceBadge = document.getElementById('data-source-badge');
+
+        appState.baseCoin = baseCoin;
+        appState.symbol = baseCoin + 'USDT';
+        if (inputEl) inputEl.value = baseCoin;
+
+        if (btnEl) btnEl.disabled = true;
+        if (btnText) btnText.textContent = 'FETCHING DATA...';
+        if (sourceBadge) {
+          sourceBadge.innerHTML = '<span class="h-2 w-2 bg-vintage-ink"></span> FETCHING ' + appState.symbol + '...';
+        }
+        hideBanner();
+
+        fetchMarketData(baseCoin)
+          .then(function (result) {
+            appState.dataSource = result.source;
+            appState.candles = result.candles;
+            appState.ticker = result.ticker;
+            appState.plan = computeSwingPlan(baseCoin, result.candles, result.ticker);
+            appState.activeChartScenario = 1;
+
+            if (sourceBadge) {
+              sourceBadge.innerHTML = '<span class="h-2 w-2 bg-vintage-bull"></span> ' + result.source;
+            }
+            renderAll();
+          })
+          .catch(function (err) {
+            if (sourceBadge) {
+              sourceBadge.innerHTML = '<span class="h-2 w-2 bg-vintage-bear"></span> FAILED TO LOAD PAIR';
+            }
+            showBanner('Pair ' + appState.symbol + ' was not found on CEX public endpoints (Bybit/Binance/OKX/KuCoin/Gate) or the request was blocked: ' + (err && err.message ? err.message : 'Error'));
+          })
+          .finally(function () {
+            if (btnEl) btnEl.disabled = false;
+            if (btnText) btnText.textContent = 'GENERATE PLAN';
+          });
+      }
+
+      function bindEvents() {
+        var form = document.getElementById('pair-form');
+        if (form) {
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var val = document.getElementById('coin-input').value;
+            loadCoinPlan(val);
+          });
+        }
+
+        var hideBannerBtn = document.getElementById('btn-hide-banner');
+        if (hideBannerBtn) {
+          hideBannerBtn.addEventListener('click', hideBanner);
+        }
+
+        var btnScen1 = document.getElementById('btn-chart-scen1');
+        var btnScen2 = document.getElementById('btn-chart-scen2');
+        if (btnScen1) {
+          btnScen1.addEventListener('click', function () {
+            appState.activeChartScenario = 1;
+            renderScenarioCards();
+            renderCandlestickChart();
+            renderPositionCalculator();
+          });
+        }
+        if (btnScen2) {
+          btnScen2.addEventListener('click', function () {
+            appState.activeChartScenario = 2;
+            renderScenarioCards();
+            renderCandlestickChart();
+            renderPositionCalculator();
+          });
+        }
+
+        var capInput = document.getElementById('input-capital');
+        var riskInput = document.getElementById('input-risk-pct');
+        if (capInput) capInput.addEventListener('input', renderPositionCalculator);
+        if (riskInput) riskInput.addEventListener('input', renderPositionCalculator);
+
+        var btnWib = document.getElementById('btn-tz-wib');
+        var btnUtc = document.getElementById('btn-tz-utc');
+        if (btnWib) {
+          btnWib.addEventListener('click', function () {
+            appState.primaryTimezone = 'WIB';
+            renderTimelineAndSchedule();
+          });
+        }
+        if (btnUtc) {
+          btnUtc.addEventListener('click', function () {
+            appState.primaryTimezone = 'UTC';
+            renderTimelineAndSchedule();
+          });
+        }
+
+        var btnSync = document.getElementById('btn-sync-now');
+        if (btnSync) {
+          btnSync.addEventListener('click', function () {
+            appState.currentMinutesWib = getNowMinutesWib();
+            renderTimelineAndSchedule();
+          });
+        }
+
+        var btnAuto = document.getElementById('btn-toggle-autoplay');
+        if (btnAuto) {
+          btnAuto.addEventListener('click', function () {
+            var dot = document.getElementById('autoplay-dot');
+            var lbl = document.getElementById('autoplay-label');
+            if (appState.autoAdvanceTimer) {
+              clearInterval(appState.autoAdvanceTimer);
+              appState.autoAdvanceTimer = null;
+              if (dot) dot.className = 'h-2 w-2 bg-vintage-muted';
+              if (lbl) lbl.textContent = 'SIMULATE: OFF';
+            } else {
+              if (dot) dot.className = 'h-2 w-2 bg-vintage-bull';
+              if (lbl) lbl.textContent = 'SIMULATE: ON';
+              appState.autoAdvanceTimer = setInterval(function () {
+                appState.currentMinutesWib = (appState.currentMinutesWib + 15) % 1440;
+                renderTimelineAndSchedule();
+              }, 600);
+            }
+          });
+        }
+
+        var scrubber = document.getElementById('time-scrubber');
+        if (scrubber) {
+          scrubber.addEventListener('input', function () {
+            appState.currentMinutesWib = Number(scrubber.value) || 0;
+            renderTimelineAndSchedule();
+          });
+        }
+
+        var track = document.getElementById('timeline-track');
+        if (track) {
+          track.addEventListener('click', function (e) {
+            var rect = track.getBoundingClientRect();
+            var ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / Math.max(rect.width, 1)));
+            var rawMin = Math.round((ratio * 1439) / 15) * 15;
+            appState.currentMinutesWib = Math.min(1439, Math.max(0, rawMin));
+            renderTimelineAndSchedule();
+          });
+        }
+
+        var btnResetCheck = document.getElementById('btn-reset-checklists');
+        if (btnResetCheck) {
+          btnResetCheck.addEventListener('click', function () {
+            appState.checkedItems = {};
+            renderTimelineAndSchedule();
+          });
+        }
+
+        document.addEventListener('click', function (e) {
+          var target = e.target;
+          if (!target) return;
+
+          var themeBtn = target.closest('[data-theme-btn]');
+          if (themeBtn) {
+            applyTheme(themeBtn.getAttribute('data-theme-btn'));
+            return;
+          }
+
+          var coinBtn = target.closest('[data-coin]');
+          if (coinBtn) {
+            loadCoinPlan(coinBtn.getAttribute('data-coin'));
+            return;
+          }
+
+          var scenBtn = target.closest('[data-select-scen]');
+          if (scenBtn) {
+            appState.activeChartScenario = Number(scenBtn.getAttribute('data-select-scen')) || 1;
+            renderScenarioCards();
+            renderCandlestickChart();
+            renderPositionCalculator();
+            return;
+          }
+
+          var jumpBtn = target.closest('[data-jump-min]');
+          if (jumpBtn) {
+            appState.currentMinutesWib = Number(jumpBtn.getAttribute('data-jump-min')) || 0;
+            renderTimelineAndSchedule();
+            return;
+          }
+
+          var sesStart = target.closest('[data-session-start]');
+          if (sesStart) {
+            appState.currentMinutesWib = Number(sesStart.getAttribute('data-session-start')) || 0;
+            renderTimelineAndSchedule();
+            return;
+          }
+
+          var toggleSes = target.closest('[data-toggle-session]');
+          if (toggleSes) {
+            var id = toggleSes.getAttribute('data-toggle-session');
+            appState.expandedSessionIds[id] = !appState.expandedSessionIds[id];
+            renderTimelineAndSchedule();
+            return;
+          }
+        });
+
+        document.addEventListener('change', function (e) {
+          var target = e.target;
+          if (target && target.matches('[data-check-key]')) {
+            var key = target.getAttribute('data-check-key');
+            appState.checkedItems[key] = target.checked;
+            renderTimelineAndSchedule();
+          }
+        });
+
+        var svgEl = document.getElementById('candlestick-svg');
+        var hoverBox = document.getElementById('chart-hover-info');
+        if (svgEl && hoverBox) {
+          svgEl.addEventListener('mousemove', function (e) {
+            var g = e.target && e.target.closest ? e.target.closest('[data-candle-idx]') : null;
+            if (!g) return;
+            var idx = Number(g.getAttribute('data-candle-idx'));
+            var visible = appState.candles.slice(-45);
+            var c = visible[idx];
+            if (!c) return;
+            var d = new Date(c.time);
+            var ts = padZero(d.getUTCDate()) + '/' + padZero(d.getUTCMonth() + 1) + ' ' + padZero(d.getUTCHours()) + ':00 UTC';
+            hoverBox.innerHTML =
+              '<span class="font-bold">' + ts + '</span>' +
+              '<span>O: $' + formatPrice(c.open) + '</span>' +
+              '<span>H: $' + formatPrice(c.high) + '</span>' +
+              '<span>L: $' + formatPrice(c.low) + '</span>' +
+              '<span class="font-bold">C: $' + formatPrice(c.close) + '</span>';
+          });
+
+          svgEl.addEventListener('mouseleave', function () {
+            hoverBox.innerHTML = '<span>HOVER OVER ANY CANDLE FOR OHLC DETAILS</span>';
+          });
+        }
+      }
+
+      window.addEventListener('DOMContentLoaded', function () {
+        applyTheme('vintage');
+        bindEvents();
+        loadCoinPlan('BTC');
+      });
+    })();
+  </script>
+</body>
+</html>
