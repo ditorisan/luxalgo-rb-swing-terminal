@@ -7,7 +7,7 @@
 
 **Universal USDT Swing Plan Generator** is a *zero-dependency* web terminal styled after a **Vintage Retro-Paper Terminal** (with built-in **B&W Monochrome** and **Dark Terminal** themes). It automates 4H/1H-to-15m swing trade planning using **LuxAlgo Retest & Break (R&B)** principles for any `USDT` pair—with zero API keys or logins required.
 
-🔗 **[Launch Live Demo Here](https://your-username.github.io/luxalgo-rb-swing-terminal/)**
+🔗 **[Launch Live Demo Here](https://ditorisan.github.io/luxalgo-rb-swing-terminal/)**
 
 ---
 
