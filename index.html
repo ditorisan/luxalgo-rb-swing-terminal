@@ -90,6 +90,13 @@
       transition: background-color 0.15s ease, color 0.15s ease;
     }
 
+    @media (min-width: 1024px) {
+      html, body {
+        height: 100vh;
+        overflow: hidden;
+      }
+    }
+
     .tabular-nums {
       font-variant-numeric: tabular-nums;
     }
@@ -147,79 +154,39 @@
     }
   </style>
 </head>
-<body class="min-h-screen bg-vintage-bg text-vintage-ink antialiased selection:bg-vintage-ink selection:text-vintage-bg">
-  <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+<body class="min-h-screen lg:h-screen lg:overflow-hidden bg-vintage-bg text-vintage-ink antialiased selection:bg-vintage-ink selection:text-vintage-bg">
+  <div class="mx-auto flex min-h-screen lg:h-screen max-w-[1600px] flex-col justify-between gap-2.5 px-3 py-2.5 sm:px-4">
 
     <!-- HEADER & PAIR INPUT -->
-    <header class="vintage-box mb-6 bg-vintage-card p-4 sm:p-6">
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-vintage-ink pb-3">
+    <header class="vintage-box shrink-0 bg-vintage-card px-3.5 py-2.5">
+      <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
         <div class="flex flex-wrap items-center gap-2">
-          <span class="inline-flex items-center gap-2 border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-1 font-mono text-xs font-bold uppercase tracking-wider text-vintage-bg">
-            <span class="h-2 w-2 bg-vintage-bull"></span>
-            LUXALGO R&amp;B TERMINAL
+          <span class="inline-flex items-center gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase tracking-wider text-vintage-bg">
+            <span class="h-1.5 w-1.5 bg-vintage-bull"></span>
+            LUXALGO R&amp;B
           </span>
-          <span id="data-source-badge" class="inline-flex items-center gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink">
-            <span class="h-2 w-2 bg-vintage-ink"></span>
-            LOADING DATA...
-          </span>
-          <span class="border-[1.5px] border-vintage-ink bg-vintage-panel px-2.5 py-1 font-mono text-xs font-semibold text-vintage-muted">
-            NO API KEY REQUIRED
-          </span>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="hidden font-mono text-[11px] font-bold uppercase tracking-wider text-vintage-muted sm:inline">
-            THEME:
-          </span>
-          <div class="inline-flex gap-1" role="group" aria-label="Select Color Theme">
-            <button
-              type="button"
-              data-theme-btn="vintage"
-              class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-bg transition"
-            >
-              VINTAGE
-            </button>
-            <button
-              type="button"
-              data-theme-btn="bw"
-              class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition"
-            >
-              B&amp;W
-            </button>
-            <button
-              type="button"
-              data-theme-btn="dark"
-              class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-[11px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition"
-            >
-              DARK
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
-        <div class="space-y-1.5">
-          <h1 class="font-mono text-xl font-bold uppercase tracking-tight text-vintage-ink sm:text-2xl">
+          <h1 class="font-mono text-base font-bold uppercase tracking-tight text-vintage-ink sm:text-lg">
             Swing Trading Plan for USDT pair
           </h1>
-          <p class="max-w-2xl text-xs leading-relaxed text-vintage-muted sm:text-sm">
-            Enter any base crypto symbol to automatically compute 4H market structure, LuxAlgo Retest &amp; Break parameters, execution zones, and UTC+7 / UTC session schedules.
-          </p>
+          <span id="data-source-badge" class="inline-flex items-center gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-0.5 font-mono text-[10px] font-bold text-vintage-ink">
+            <span class="h-1.5 w-1.5 bg-vintage-ink"></span>
+            LOADING...
+          </span>
         </div>
 
-        <div class="w-full lg:w-auto lg:min-w-[440px]">
-          <form id="pair-form" class="flex flex-col gap-2.5 sm:flex-row">
-            <div class="relative flex flex-1 items-center">
+        <div class="flex flex-wrap items-center gap-2">
+          <form id="pair-form" class="flex items-center gap-1.5">
+            <div class="relative flex items-center">
               <input
                 id="coin-input"
                 type="text"
                 value="BTC"
                 maxlength="15"
-                placeholder="TYPE COIN (ETH, SOL, SUI)"
+                placeholder="COIN"
                 aria-label="Base coin symbol"
-                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg py-2.5 pl-3.5 pr-16 font-mono text-sm font-bold uppercase text-vintage-ink placeholder-vintage-muted/60 focus:outline-none"
+                class="w-32 sm:w-36 border-[1.5px] border-vintage-ink bg-vintage-bg py-1 pl-2.5 pr-12 font-mono text-xs font-bold uppercase text-vintage-ink placeholder-vintage-muted/60 focus:outline-none"
               />
-              <span class="pointer-events-none absolute right-2.5 border-[1.5px] border-vintage-ink bg-vintage-card px-2 py-0.5 font-mono text-xs font-bold text-vintage-ink">
+              <span class="pointer-events-none absolute right-1.5 border border-vintage-ink bg-vintage-card px-1.5 py-0.2 font-mono text-[10px] font-bold text-vintage-ink">
                 USDT
               </span>
             </div>
@@ -227,159 +194,171 @@
             <button
               id="btn-generate"
               type="submit"
-              class="vintage-box-sm inline-flex items-center justify-center gap-2 bg-vintage-ink px-5 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-vintage-bg transition hover:opacity-90 disabled:opacity-60"
+              class="vintage-box-sm inline-flex items-center justify-center bg-vintage-ink px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-vintage-bg transition hover:opacity-90 disabled:opacity-60"
             >
-              <span id="btn-generate-text">GENERATE PLAN</span>
+              <span id="btn-generate-text">GENERATE</span>
             </button>
           </form>
 
-          <div class="mt-3 flex flex-wrap items-center gap-1.5">
-            <span class="mr-1 font-mono text-[11px] font-bold uppercase text-vintage-muted">QUICK:</span>
-            <div id="quick-pills" class="flex flex-wrap gap-1.5"></div>
+          <div id="quick-pills" class="hidden xl:flex items-center gap-1"></div>
+
+          <div class="inline-flex gap-1 border-l border-vintage-ink/30 pl-2" role="group" aria-label="Select Color Theme">
+            <button
+              type="button"
+              data-theme-btn="vintage"
+              class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-bg transition"
+            >
+              VINTAGE
+            </button>
+            <button
+              type="button"
+              data-theme-btn="bw"
+              class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition"
+            >
+              B&amp;W
+            </button>
+            <button
+              type="button"
+              data-theme-btn="dark"
+              class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition"
+            >
+              DARK
+            </button>
           </div>
         </div>
       </div>
 
-      <div id="market-metrics-strip" class="mt-5 grid grid-cols-2 gap-3 border-t-2 border-vintage-ink pt-4 sm:grid-cols-3 lg:grid-cols-6"></div>
+      <div id="market-metrics-strip" class="mt-2 grid grid-cols-2 gap-2 border-t-[1.5px] border-vintage-ink pt-2 sm:grid-cols-3 lg:grid-cols-6"></div>
     </header>
 
     <!-- STATUS BANNER -->
-    <div id="status-banner" class="vintage-box-sm mb-6 hidden bg-vintage-panel px-4 py-3 text-xs text-vintage-ink sm:text-sm">
+    <div id="status-banner" class="vintage-box-sm shrink-0 hidden bg-vintage-panel px-3 py-1.5 text-xs text-vintage-ink">
       <div class="flex items-center justify-between gap-3">
         <span id="status-banner-text" class="font-medium"></span>
-        <button id="btn-hide-banner" type="button" class="shrink-0 border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-vintage-bg hover:bg-vintage-bear">
+        <button id="btn-hide-banner" type="button" class="shrink-0 border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-bg hover:bg-vintage-bear">
           CLOSE
         </button>
       </div>
     </div>
 
-    <!-- MAIN GRID: CANDLESTICK CHART & SCENARIOS -->
-    <div class="mb-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <!-- MAIN 3-COLUMN WORKSPACE (FITS 100VH ON DESKTOP) -->
+    <main class="grid min-h-0 flex-1 grid-cols-1 gap-2.5 lg:grid-cols-12">
 
-      <!-- Left Column: 4H Candlestick Chart -->
-      <section aria-label="4H Candlestick Chart and R&B Zones" class="vintage-box flex flex-col justify-between bg-vintage-card p-4 sm:p-6 lg:col-span-7">
-        <div>
-          <div class="mb-4 flex flex-col gap-3 border-b-2 border-vintage-ink pb-3 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="font-mono text-sm font-bold text-vintage-ink">~</span>
-                <h2 id="chart-title" class="font-mono text-sm font-bold uppercase tracking-wide text-vintage-ink sm:text-base">
-                  4H STRUCTURE VS R&amp;B ZONES // BTCUSDT
-                </h2>
-                <span id="chart-bias-badge" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-vintage-ink">
-                  BEARISH BIAS
-                </span>
-              </div>
-              <p class="mt-1 text-xs text-vintage-muted">
-                Last 45 4H candles with Retest Zone (Dashed), Entry, SL, and TP1/TP2 targets.
-              </p>
-            </div>
-
-            <div class="inline-flex gap-1.5">
-              <button
-                id="btn-chart-scen1"
-                type="button"
-                class="border-[1.5px] border-vintage-ink bg-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-bg transition"
-              >
-                SCENARIO 1
-              </button>
-              <button
-                id="btn-chart-scen2"
-                type="button"
-                class="border-[1.5px] border-vintage-ink bg-vintage-panel px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-bg transition"
-              >
-                SCENARIO 2
-              </button>
-            </div>
+      <!-- Column 1 (5 cols): 4H Candlestick Chart + LuxAlgo R&B Settings -->
+      <section aria-label="4H Candlestick Chart and R&B Zones" class="vintage-box flex min-h-0 flex-col justify-between bg-vintage-card p-3 lg:col-span-5">
+        <div class="mb-2 flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-vintage-ink pb-2">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <h2 id="chart-title" class="font-mono text-xs font-bold uppercase tracking-wide text-vintage-ink sm:text-sm">
+              4H STRUCTURE // BTCUSDT
+            </h2>
+            <span id="chart-bias-badge" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink">
+              BEARISH BIAS
+            </span>
           </div>
 
-          <div id="chart-container-box" class="relative overflow-hidden border-[1.5px] border-vintage-ink" style="background-color: var(--bg-chart);">
-            <svg
-              id="candlestick-svg"
-              viewBox="0 0 820 380"
-              class="h-[290px] w-full sm:h-[360px] select-none"
-              preserveAspectRatio="none"
-            ></svg>
-            <div id="chart-hover-info" class="pointer-events-none absolute top-2.5 left-3 flex flex-wrap items-center gap-2 border-[1.5px] border-vintage-ink bg-vintage-bg/95 px-2.5 py-1 font-mono text-[11px] text-vintage-ink">
-              <span>HOVER OVER ANY CANDLE FOR OHLC DETAILS</span>
-            </div>
-          </div>
-
-          <div class="mt-3 flex flex-wrap items-center gap-4 border-b border-vintage-ink/30 pb-3 font-mono text-[11px] font-semibold text-vintage-ink">
-            <span class="inline-flex items-center gap-1.5">
-              <span class="inline-block h-3 w-3 border border-vintage-ink" style="background-color: var(--chart-bull);"></span>
-              BULLISH CANDLE
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="inline-block h-3 w-3 border border-vintage-ink" style="background-color: var(--chart-bear);"></span>
-              BEARISH CANDLE
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="inline-block h-0.5 w-4 border-t-2 border-dashed border-vintage-ink"></span>
-              RETEST ZONE
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="inline-block h-0.5 w-4 bg-vintage-bull"></span>
-              TARGET TP2
-            </span>
-            <span class="inline-flex items-center gap-1.5">
-              <span class="inline-block h-0.5 w-4 bg-vintage-bear"></span>
-              STOP LOSS
-            </span>
+          <div class="inline-flex gap-1">
+            <button
+              id="btn-chart-scen1"
+              type="button"
+              class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-bg transition"
+            >
+              SCEN 1
+            </button>
+            <button
+              id="btn-chart-scen2"
+              type="button"
+              class="border-[1.5px] border-vintage-ink bg-vintage-panel px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-bg transition"
+            >
+              SCEN 2
+            </button>
           </div>
         </div>
 
-        <div class="mt-4 border-[1.5px] border-vintage-ink bg-vintage-bg p-4">
-          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <span class="font-mono text-xs font-bold uppercase tracking-wider text-vintage-ink">
-                LUXALGO R&amp;B INDICATOR SETTINGS (1H / 4H)
-              </span>
-              <p id="volatility-profile-note" class="mt-0.5 text-xs text-vintage-muted">
-                Auto-calibrated based on this pair's 4H ATR ratio.
-              </p>
-            </div>
-            <span id="atr-regime-badge" class="border-[1.5px] border-vintage-ink bg-vintage-card px-2.5 py-1 font-mono text-xs font-bold uppercase text-vintage-ink">
-              VOLATILITY: MODERATE
+        <div id="chart-container-box" class="relative min-h-[220px] flex-1 overflow-hidden border-[1.5px] border-vintage-ink" style="background-color: var(--bg-chart);">
+          <svg
+            id="candlestick-svg"
+            viewBox="0 0 820 380"
+            class="h-full w-full select-none"
+            preserveAspectRatio="none"
+          ></svg>
+          <div id="chart-hover-info" class="pointer-events-none absolute top-2 left-2 flex flex-wrap items-center gap-2 border border-vintage-ink bg-vintage-bg/95 px-2 py-0.5 font-mono text-[10px] text-vintage-ink">
+            <span>HOVER CANDLE FOR OHLC</span>
+          </div>
+        </div>
+
+        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-semibold text-vintage-ink">
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-2.5 w-2.5 border border-vintage-ink" style="background-color: var(--chart-bull);"></span>
+              BULL
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-2.5 w-2.5 border border-vintage-ink" style="background-color: var(--chart-bear);"></span>
+              BEAR
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-0.5 w-3 border-t-2 border-dashed border-vintage-ink"></span>
+              RETEST
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-0.5 w-3 bg-vintage-bull"></span>
+              TP2
+            </span>
+            <span class="inline-flex items-center gap-1">
+              <span class="inline-block h-0.5 w-3 bg-vintage-bear"></span>
+              SL
             </span>
           </div>
+          <span id="atr-regime-badge" class="border border-vintage-ink bg-vintage-bg px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink">
+            VOL: MODERATE
+          </span>
+        </div>
 
-          <div id="rb-settings-grid" class="grid grid-cols-2 gap-2.5 sm:grid-cols-4"></div>
+        <div class="mt-2 border-[1.5px] border-vintage-ink bg-vintage-bg p-2.5">
+          <div class="mb-1.5 flex items-center justify-between gap-2">
+            <span class="font-mono text-[10px] font-bold uppercase tracking-wider text-vintage-ink">
+              LUXALGO R&amp;B SETTINGS (1H / 4H)
+            </span>
+            <span id="volatility-profile-note" class="truncate font-mono text-[10px] text-vintage-muted">
+              Auto-calibrated 4H ATR
+            </span>
+          </div>
+          <div id="rb-settings-grid" class="grid grid-cols-4 gap-1.5"></div>
         </div>
       </section>
 
-      <!-- Right Column: Scenarios & Position Calculator -->
-      <div class="flex flex-col gap-6 lg:col-span-5">
-        <section aria-label="Swing Trading Scenarios" class="space-y-4">
-          <div id="scenario-1-card"></div>
-          <div id="scenario-2-card"></div>
-        </section>
+      <!-- Column 2 (4 cols): Dual Swing Scenarios -->
+      <section aria-label="Swing Trading Scenarios" class="flex min-h-0 flex-col justify-between gap-2.5 lg:col-span-4">
+        <div id="scenario-1-card" class="flex-1 min-h-0"></div>
+        <div id="scenario-2-card" class="flex-1 min-h-0"></div>
+      </section>
 
-        <section aria-label="Position Sizing Calculator" class="vintage-box bg-vintage-card p-4 sm:p-5">
-          <div class="mb-3 flex items-center justify-between border-b-[1.5px] border-vintage-ink pb-2.5">
-            <div>
-              <h3 class="font-mono text-sm font-bold uppercase text-vintage-ink">POSITION SIZING CALCULATOR</h3>
-              <p class="text-xs text-vintage-muted">USDT position size based on active scenario stop-loss distance.</p>
-            </div>
-            <span id="calc-active-scen-label" class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase text-vintage-bg">
-              SCENARIO 1
+      <!-- Column 3 (3 cols): Position Sizing + 24H Session Timeline & Checklist -->
+      <div class="flex min-h-0 flex-col justify-between gap-2.5 lg:col-span-3">
+
+        <!-- Position Sizing Calculator -->
+        <section aria-label="Position Sizing Calculator" class="vintage-box shrink-0 bg-vintage-card p-3">
+          <div class="mb-2 flex items-center justify-between border-b-[1.5px] border-vintage-ink pb-1.5">
+            <h3 class="font-mono text-xs font-bold uppercase text-vintage-ink">POSITION SIZING</h3>
+            <span id="calc-active-scen-label" class="border border-vintage-ink bg-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-bg">
+              SCEN 1
             </span>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div class="grid grid-cols-2 gap-2">
             <div>
-              <label for="input-capital" class="mb-1 block font-mono text-[11px] font-bold uppercase text-vintage-ink">ACCOUNT BALANCE (USDT)</label>
+              <label for="input-capital" class="mb-0.5 block font-mono text-[10px] font-bold uppercase text-vintage-ink">BALANCE (USDT)</label>
               <input
                 id="input-capital"
                 type="number"
                 min="10"
                 step="50"
                 value="1000"
-                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-2 font-mono text-sm font-bold text-vintage-ink focus:outline-none tabular-nums"
+                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-1 font-mono text-xs font-bold text-vintage-ink focus:outline-none tabular-nums"
               />
             </div>
             <div>
-              <label for="input-risk-pct" class="mb-1 block font-mono text-[11px] font-bold uppercase text-vintage-ink">RISK PER TRADE (%)</label>
+              <label for="input-risk-pct" class="mb-0.5 block font-mono text-[10px] font-bold uppercase text-vintage-ink">RISK / TRADE (%)</label>
               <input
                 id="input-risk-pct"
                 type="number"
@@ -387,157 +366,125 @@
                 max="20"
                 step="0.25"
                 value="1.5"
-                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-2 font-mono text-sm font-bold text-vintage-ink focus:outline-none tabular-nums"
+                class="w-full border-[1.5px] border-vintage-ink bg-vintage-bg px-2 py-1 font-mono text-xs font-bold text-vintage-ink focus:outline-none tabular-nums"
               />
             </div>
           </div>
 
-          <div id="position-calc-output" class="mt-3.5 grid grid-cols-3 gap-2 border-[1.5px] border-vintage-ink bg-vintage-bg p-3 font-mono text-xs"></div>
+          <div id="position-calc-output" class="mt-2 grid grid-cols-3 gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-bg p-2 font-mono text-xs"></div>
         </section>
-      </div>
-    </div>
 
-    <!-- 24-HOUR TRADING SESSION SCHEDULE -->
-    <section aria-label="24-Hour Trading Session Schedule" class="vintage-box bg-vintage-card p-4 sm:p-6">
-      <div class="mb-5 flex flex-col gap-4 border-b-2 border-vintage-ink pb-4 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <div class="flex flex-wrap items-center gap-2">
-            <h2 class="font-mono text-base font-bold uppercase text-vintage-ink sm:text-lg">
-              24-HOUR TRADING SESSION SCHEDULE &amp; TIMELINE
-            </h2>
-            <span id="active-tz-pill" class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2.5 py-0.5 font-mono text-xs font-bold uppercase text-vintage-bg">
-              REF: UTC+7 (WIB)
-            </span>
+        <!-- 24-Hour Trading Session Timeline & Execution Checklist -->
+        <section aria-label="24-Hour Trading Session Schedule" class="vintage-box flex min-h-0 flex-1 flex-col justify-between bg-vintage-card p-3">
+          <div>
+            <div class="mb-2 flex flex-wrap items-center justify-between gap-1 border-b-[1.5px] border-vintage-ink pb-1.5">
+              <div class="flex items-center gap-1.5">
+                <h2 class="font-mono text-xs font-bold uppercase text-vintage-ink">
+                  24H SESSION TIMELINE
+                </h2>
+                <span id="active-tz-pill" class="border border-vintage-ink bg-vintage-ink px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-vintage-bg">
+                  UTC+7
+                </span>
+              </div>
+
+              <div class="inline-flex gap-1" role="group" aria-label="Select Primary Timezone">
+                <button
+                  id="btn-tz-wib"
+                  type="button"
+                  class="border border-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase transition"
+                >
+                  WIB
+                </button>
+                <button
+                  id="btn-tz-utc"
+                  type="button"
+                  class="border border-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase transition"
+                >
+                  UTC
+                </button>
+                <button
+                  id="btn-sync-now"
+                  type="button"
+                  class="border border-vintage-ink bg-vintage-bg px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg"
+                >
+                  NOW
+                </button>
+                <button
+                  id="btn-toggle-autoplay"
+                  type="button"
+                  class="inline-flex items-center gap-1 border border-vintage-ink bg-vintage-bg px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg"
+                >
+                  <span id="autoplay-dot" class="h-1.5 w-1.5 bg-vintage-muted"></span>
+                  <span id="autoplay-label">SIM</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="mb-1.5 flex items-center justify-between font-mono text-[10px] font-bold text-vintage-ink tabular-nums">
+              <span id="formatted-time-readout">00:00 UTC+7 &middot; 17:00 UTC</span>
+              <div class="flex gap-1">
+                <button type="button" data-jump-min="420" class="border border-vintage-ink bg-vintage-bg px-1.5 py-0.2 hover:bg-vintage-ink hover:text-vintage-bg">07h</button>
+                <button type="button" data-jump-min="840" class="border border-vintage-ink bg-vintage-bg px-1.5 py-0.2 hover:bg-vintage-ink hover:text-vintage-bg">14h</button>
+                <button type="button" data-jump-min="1170" class="border border-vintage-ink bg-vintage-bg px-1.5 py-0.2 hover:bg-vintage-ink hover:text-vintage-bg">19:30</button>
+              </div>
+            </div>
+
+            <!-- Interactive 24H Bar -->
+            <div class="relative pt-4 pb-1">
+              <div id="timeline-marker" class="pointer-events-none absolute top-0 z-20 -translate-x-1/2 flex flex-col items-center transition-all duration-75" style="left: 0%;">
+                <span id="marker-time-tag" class="border border-vintage-ink bg-vintage-ink px-1 py-0.2 font-mono text-[9px] font-bold text-vintage-bg tabular-nums">
+                  00:00
+                </span>
+                <div class="h-9 w-[2px] bg-vintage-ink"></div>
+              </div>
+
+              <div
+                id="timeline-track"
+                class="relative h-7 w-full cursor-pointer overflow-hidden border-[1.5px] border-vintage-ink bg-vintage-bg select-none"
+                title="Click anywhere on the 24-hour bar to jump to that time"
+              >
+                <div id="timeline-grid" class="pointer-events-none absolute inset-0 grid grid-cols-24"></div>
+                <div id="timeline-blocks" class="absolute inset-0"></div>
+              </div>
+
+              <div id="timeline-labels" class="mt-1 flex justify-between font-mono text-[9px] font-bold text-vintage-muted tabular-nums"></div>
+            </div>
+
+            <div class="my-1.5 flex items-center gap-2">
+              <input
+                id="time-scrubber"
+                type="range"
+                min="0"
+                max="1439"
+                step="15"
+                value="0"
+                class="time-scrubber w-full"
+                aria-label="Scrub time in 15-minute increments"
+              />
+            </div>
+
+            <div id="active-status-strip" class="grid grid-cols-3 gap-1.5"></div>
           </div>
-          <p id="timeline-subtitle" class="mt-1 text-xs text-vintage-muted sm:text-sm">
-            Drag the scrubber or click any session block to inspect optimal execution windows for your swing plan.
-          </p>
-        </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex gap-1" role="group" aria-label="Select Primary Timezone">
-            <button
-              id="btn-tz-wib"
-              type="button"
-              class="border-[1.5px] border-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase transition"
-            >
-              UTC+7 (WIB)
-            </button>
-            <button
-              id="btn-tz-utc"
-              type="button"
-              class="border-[1.5px] border-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase transition"
-            >
-              UTC
-            </button>
+          <!-- Compact Execution Checklist -->
+          <div class="mt-2 flex min-h-0 flex-1 flex-col border-t-[1.5px] border-vintage-ink pt-1.5">
+            <div class="mb-1 flex items-center justify-between">
+              <span class="font-mono text-[10px] font-bold uppercase text-vintage-ink">EXECUTION PREP CHECKLIST</span>
+              <button
+                id="btn-reset-checklists"
+                type="button"
+                class="font-mono text-[10px] font-bold uppercase text-vintage-bear hover:underline"
+              >
+                RESET
+              </button>
+            </div>
+            <div id="session-cards-container" class="flex-1 space-y-1 overflow-y-auto pr-0.5"></div>
           </div>
+        </section>
 
-          <span id="formatted-time-readout" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold text-vintage-ink tabular-nums">
-            00:00 UTC+7 &middot; 17:00 UTC
-          </span>
-
-          <button
-            id="btn-sync-now"
-            type="button"
-            class="border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink transition hover:bg-vintage-ink hover:text-vintage-bg"
-          >
-            SYNC NOW
-          </button>
-
-          <button
-            id="btn-toggle-autoplay"
-            type="button"
-            class="inline-flex items-center gap-1.5 border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink transition hover:bg-vintage-ink hover:text-vintage-bg"
-          >
-            <span id="autoplay-dot" class="h-2 w-2 bg-vintage-muted"></span>
-            <span id="autoplay-label">SIMULATE: OFF</span>
-          </button>
-        </div>
       </div>
 
-      <div id="active-status-strip" class="mb-5 grid grid-cols-1 gap-3 sm:grid-cols-3"></div>
-
-      <div class="relative mb-3 pt-6 pb-2">
-        <div id="timeline-marker" class="pointer-events-none absolute top-0 z-20 -translate-x-1/2 flex flex-col items-center transition-all duration-75" style="left: 0%;">
-          <span id="marker-time-tag" class="border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold text-vintage-bg tabular-nums">
-            00:00 WIB
-          </span>
-          <div class="h-14 w-[2px] bg-vintage-ink"></div>
-        </div>
-
-        <div
-          id="timeline-track"
-          class="relative h-12 w-full cursor-pointer overflow-hidden border-[1.5px] border-vintage-ink bg-vintage-bg select-none"
-          title="Click anywhere on the 24-hour bar to jump to that time"
-        >
-          <div id="timeline-grid" class="pointer-events-none absolute inset-0 grid grid-cols-24"></div>
-          <div id="timeline-blocks" class="absolute inset-0"></div>
-        </div>
-
-        <div id="timeline-labels" class="mt-2 flex justify-between font-mono text-[10px] font-bold text-vintage-muted sm:text-xs tabular-nums"></div>
-      </div>
-
-      <div class="mb-6 flex flex-col gap-3 border-b-2 border-vintage-ink pb-5 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex flex-1 items-center gap-3">
-          <label for="time-scrubber" class="shrink-0 font-mono text-xs font-bold uppercase text-vintage-ink">
-            SCRUB TIME:
-          </label>
-          <input
-            id="time-scrubber"
-            type="range"
-            min="0"
-            max="1439"
-            step="15"
-            value="0"
-            class="time-scrubber w-full"
-            aria-label="Scrub time in 15-minute increments"
-          />
-        </div>
-
-        <div class="flex flex-wrap items-center gap-1.5">
-          <span class="mr-1 font-mono text-[11px] font-bold uppercase text-vintage-muted">JUMP:</span>
-          <button type="button" data-jump-min="420" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg">
-            07:00 WIB
-          </button>
-          <button type="button" data-jump-min="840" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg">
-            14:00 WIB
-          </button>
-          <button type="button" data-jump-min="1170" class="border-[1.5px] border-vintage-ink bg-vintage-bg px-2.5 py-1 font-mono text-xs font-bold text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg">
-            19:30 WIB
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
-        <div class="overflow-x-auto lg:col-span-7">
-          <table class="w-full border-collapse border-[1.5px] border-vintage-ink bg-vintage-bg text-left">
-            <thead>
-              <tr class="border-b-[1.5px] border-vintage-ink bg-vintage-panel font-mono text-xs font-bold uppercase text-vintage-ink">
-                <th class="border-r border-vintage-ink/30 p-3">Trading Session</th>
-                <th id="th-wib" class="border-r border-vintage-ink/30 p-3">UTC+7 (WIB)</th>
-                <th id="th-utc" class="border-r border-vintage-ink/30 p-3">UTC</th>
-                <th class="p-3">Execution Focus (<span id="table-pair-label">BTCUSDT</span>)</th>
-              </tr>
-            </thead>
-            <tbody id="schedule-table-body" class="divide-y divide-vintage-ink/30 text-xs sm:text-sm"></tbody>
-          </table>
-        </div>
-
-        <div class="space-y-3 lg:col-span-5">
-          <div class="flex items-center justify-between border-b-[1.5px] border-vintage-ink pb-2">
-            <h3 class="font-mono text-sm font-bold uppercase text-vintage-ink">EXECUTION PREP CHECKLIST</h3>
-            <button
-              id="btn-reset-checklists"
-              type="button"
-              class="font-mono text-xs font-bold uppercase text-vintage-bear hover:underline"
-            >
-              RESET CHECKS
-            </button>
-          </div>
-          <div id="session-cards-container" class="space-y-2.5"></div>
-        </div>
-      </div>
-    </section>
+    </main>
 
   </div>
 
@@ -1122,20 +1069,22 @@
 
         var items = [
           { label: plan.symbol + ' PRICE', val: '$' + formatPrice(plan.lastPrice), sub: chgSign + chg.toFixed(2) + '% (24H)', subClass: chgColor },
-          { label: '4H SWING HIGH', val: '$' + formatPrice(plan.swingHigh), sub: 'Last 18 Candles', subClass: 'text-vintage-muted' },
-          { label: '4H SWING LOW', val: '$' + formatPrice(plan.swingLow), sub: 'Last 18 Candles', subClass: 'text-vintage-muted' },
-          { label: '4H ATR (14)', val: '$' + formatPrice(plan.atr), sub: plan.atrPct.toFixed(2) + '% / Candle', subClass: 'text-vintage-muted' },
-          { label: 'MARKET BIAS', val: plan.isBearish ? 'BEARISH' : 'BULLISH', sub: 'EMA-18 & Range Filter', subClass: plan.isBearish ? 'text-vintage-bear' : 'text-vintage-bull' },
-          { label: 'SCENARIO 1 R:R', val: '1 : ' + plan.scenario1.rr.toFixed(2), sub: plan.scenario1.direction + ' TP2 Target', subClass: 'text-vintage-ink' }
+          { label: '4H SWING HIGH', val: '$' + formatPrice(plan.swingHigh), sub: '18-Bar High', subClass: 'text-vintage-muted' },
+          { label: '4H SWING LOW', val: '$' + formatPrice(plan.swingLow), sub: '18-Bar Low', subClass: 'text-vintage-muted' },
+          { label: '4H ATR (14)', val: '$' + formatPrice(plan.atr), sub: plan.atrPct.toFixed(2) + '% / Bar', subClass: 'text-vintage-muted' },
+          { label: 'MARKET BIAS', val: plan.isBearish ? 'BEARISH' : 'BULLISH', sub: 'EMA-18 Filter', subClass: plan.isBearish ? 'text-vintage-bear' : 'text-vintage-bull' },
+          { label: 'SCEN 1 R:R', val: '1 : ' + plan.scenario1.rr.toFixed(2), sub: plan.scenario1.direction + ' TP2', subClass: 'text-vintage-ink' }
         ];
 
         var html = '';
         for (var i = 0; i < items.length; i++) {
           var it = items[i];
-          html += '<div class="border-[1.5px] border-vintage-ink bg-vintage-bg p-2.5">' +
-            '<div class="font-mono text-[10px] font-bold uppercase text-vintage-muted">' + it.label + '</div>' +
-            '<div class="mt-1 font-mono text-sm font-bold text-vintage-ink tabular-nums">' + it.val + '</div>' +
-            '<div class="mt-0.5 font-mono text-[11px] font-semibold ' + it.subClass + ' tabular-nums">' + it.sub + '</div>' +
+          html += '<div class="flex items-center justify-between border border-vintage-ink bg-vintage-bg px-2.5 py-1.5">' +
+            '<div>' +
+              '<div class="font-mono text-[9px] font-bold uppercase text-vintage-muted">' + it.label + '</div>' +
+              '<div class="font-mono text-xs font-bold text-vintage-ink tabular-nums">' + it.val + '</div>' +
+            '</div>' +
+            '<div class="text-right font-mono text-[10px] font-bold ' + it.subClass + ' tabular-nums">' + it.sub + '</div>' +
             '</div>';
         }
         strip.innerHTML = html;
@@ -1148,24 +1097,26 @@
         var plan = appState.plan;
         if (!grid || !plan) return;
 
-        if (badge) badge.textContent = 'VOLATILITY: ' + plan.volRegime;
-        if (note) note.textContent = plan.volNote;
+        if (badge) badge.textContent = 'VOL: ' + plan.volRegime;
+        if (note) note.textContent = plan.atrPct.toFixed(2) + '% 4H ATR';
 
         var s = plan.rbSettings;
         var boxes = [
-          { name: 'LENGTH', val: s.length, desc: 'Pivot Sensitivity' },
-          { name: 'MAX BARS (N)', val: s.n, desc: 'Break Window' },
-          { name: 'RETEST GAP (P)', val: s.p, desc: 'Bars Between Retests' },
-          { name: 'RETESTS (K)', val: s.k, desc: 'Required Touches' }
+          { name: 'LENGTH', val: s.length, desc: 'Pivot' },
+          { name: 'BARS (N)', val: s.n, desc: 'Break' },
+          { name: 'GAP (P)', val: s.p, desc: 'Retest' },
+          { name: 'TOUCH (K)', val: s.k, desc: 'Count' }
         ];
 
         var html = '';
         for (var i = 0; i < boxes.length; i++) {
           var b = boxes[i];
-          html += '<div class="border-[1.5px] border-vintage-ink bg-vintage-card p-2.5">' +
-            '<div class="font-mono text-[10px] font-bold uppercase text-vintage-muted">' + b.name + '</div>' +
-            '<div class="mt-1 font-mono text-lg font-bold text-vintage-ink tabular-nums">' + b.val + '</div>' +
-            '<div class="font-mono text-[10px] text-vintage-muted">' + b.desc + '</div>' +
+          html += '<div class="flex items-center justify-between border border-vintage-ink bg-vintage-card px-2 py-1">' +
+            '<div>' +
+              '<div class="font-mono text-[9px] font-bold uppercase text-vintage-muted">' + b.name + '</div>' +
+              '<div class="font-mono text-[9px] text-vintage-muted">' + b.desc + '</div>' +
+            '</div>' +
+            '<div class="font-mono text-sm font-bold text-vintage-ink tabular-nums">' + b.val + '</div>' +
             '</div>';
         }
         grid.innerHTML = html;
@@ -1191,46 +1142,48 @@
           if (!el) continue;
 
           el.innerHTML =
-            '<div class="' + borderClass + ' p-4 sm:p-5">' +
-              '<div class="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b-[1.5px] border-vintage-ink pb-2.5">' +
-                '<div class="flex flex-wrap items-center gap-1.5">' +
-                  '<span class="border-[1.5px] border-vintage-ink px-2 py-0.5 font-mono text-[11px] font-bold uppercase ' + dirColor + '">' +
-                    'SCENARIO ' + item.num + ' // ' + sc.direction +
-                  '</span>' +
-                  '<span class="border-[1.5px] border-vintage-ink bg-vintage-panel px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink">' +
-                    sc.badge +
-                  '</span>' +
+            '<div class="' + borderClass + ' flex h-full flex-col justify-between p-3">' +
+              '<div>' +
+                '<div class="mb-1.5 flex flex-wrap items-center justify-between gap-1.5 border-b border-vintage-ink pb-1.5">' +
+                  '<div class="flex flex-wrap items-center gap-1">' +
+                    '<span class="border border-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ' + dirColor + '">' +
+                      'SCEN ' + item.num + ' // ' + sc.direction +
+                    '</span>' +
+                    '<span class="border border-vintage-ink bg-vintage-panel px-1.5 py-0.5 font-mono text-[9px] font-bold uppercase text-vintage-ink">' +
+                      sc.badge +
+                    '</span>' +
+                  '</div>' +
+                  '<button type="button" data-select-scen="' + item.num + '" class="border border-vintage-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase ' + (isSelected ? 'bg-vintage-ink text-vintage-bg' : 'bg-vintage-panel text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg') + '">' +
+                    (isSelected ? 'ON CHART' : 'PLOT') +
+                  '</button>' +
                 '</div>' +
-                '<button type="button" data-select-scen="' + item.num + '" class="border-[1.5px] border-vintage-ink px-2.5 py-1 font-mono text-[11px] font-bold uppercase ' + (isSelected ? 'bg-vintage-ink text-vintage-bg' : 'bg-vintage-panel text-vintage-ink hover:bg-vintage-ink hover:text-vintage-bg') + '">' +
-                  (isSelected ? 'ACTIVE ON CHART' : 'PLOT ON CHART') +
-                '</button>' +
+                '<h3 class="font-mono text-xs font-bold text-vintage-ink">' + sc.title + '</h3>' +
+                '<p class="mt-0.5 line-clamp-2 text-[11px] leading-snug text-vintage-muted">' + sc.triggerText + '</p>' +
               '</div>' +
-              '<h3 class="font-mono text-sm font-bold text-vintage-ink">' + sc.title + '</h3>' +
-              '<p class="mt-1 text-xs leading-relaxed text-vintage-muted">' + sc.triggerText + '</p>' +
-              '<div class="mt-3 grid grid-cols-2 gap-2 font-mono text-xs sm:grid-cols-3">' +
-                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
-                  '<div class="text-[10px] font-bold text-vintage-muted">RETEST ZONE</div>' +
-                  '<div class="mt-0.5 font-bold text-vintage-ink tabular-nums">$' + formatPrice(sc.zoneLow) + '–' + formatPrice(sc.zoneHigh) + '</div>' +
+              '<div class="mt-2 grid grid-cols-3 gap-1.5 font-mono text-[11px]">' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel px-2 py-1">' +
+                  '<div class="text-[9px] font-bold text-vintage-muted">RETEST ZONE</div>' +
+                  '<div class="font-bold text-vintage-ink tabular-nums truncate">$' + formatPrice(sc.zoneLow) + '–' + formatPrice(sc.zoneHigh) + '</div>' +
                 '</div>' +
-                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
-                  '<div class="text-[10px] font-bold text-vintage-muted">ENTRY TRIGGER</div>' +
-                  '<div class="mt-0.5 font-bold text-vintage-ink tabular-nums">$' + formatPrice(sc.entry) + '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel px-2 py-1">' +
+                  '<div class="text-[9px] font-bold text-vintage-muted">ENTRY</div>' +
+                  '<div class="font-bold text-vintage-ink tabular-nums">$' + formatPrice(sc.entry) + '</div>' +
                 '</div>' +
-                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
-                  '<div class="text-[10px] font-bold text-vintage-bear">INVALIDATION (SL)</div>' +
-                  '<div class="mt-0.5 font-bold text-vintage-bear tabular-nums">$' + formatPrice(sc.sl) + '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel px-2 py-1">' +
+                  '<div class="text-[9px] font-bold text-vintage-bear">STOP LOSS</div>' +
+                  '<div class="font-bold text-vintage-bear tabular-nums">$' + formatPrice(sc.sl) + '</div>' +
                 '</div>' +
-                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
-                  '<div class="text-[10px] font-bold text-vintage-bull">TARGET TP1</div>' +
-                  '<div class="mt-0.5 font-bold text-vintage-bull tabular-nums">$' + formatPrice(sc.tp1) + '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel px-2 py-1">' +
+                  '<div class="text-[9px] font-bold text-vintage-bull">TARGET TP1</div>' +
+                  '<div class="font-bold text-vintage-bull tabular-nums">$' + formatPrice(sc.tp1) + '</div>' +
                 '</div>' +
-                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
-                  '<div class="text-[10px] font-bold text-vintage-bull">TARGET TP2</div>' +
-                  '<div class="mt-0.5 font-bold text-vintage-bull tabular-nums">$' + formatPrice(sc.tp2) + '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel px-2 py-1">' +
+                  '<div class="text-[9px] font-bold text-vintage-bull">TARGET TP2</div>' +
+                  '<div class="font-bold text-vintage-bull tabular-nums">$' + formatPrice(sc.tp2) + '</div>' +
                 '</div>' +
-                '<div class="border border-vintage-ink/40 bg-vintage-panel p-2">' +
-                  '<div class="text-[10px] font-bold text-vintage-muted">ESTIMATED R:R</div>' +
-                  '<div class="mt-0.5 font-bold text-vintage-ink tabular-nums">1 : ' + sc.rr.toFixed(2) + '</div>' +
+                '<div class="border border-vintage-ink/40 bg-vintage-panel px-2 py-1">' +
+                  '<div class="text-[9px] font-bold text-vintage-muted">EST. R:R</div>' +
+                  '<div class="font-bold text-vintage-ink tabular-nums">1 : ' + sc.rr.toFixed(2) + '</div>' +
                 '</div>' +
               '</div>' +
             '</div>';
@@ -1249,15 +1202,15 @@
         if (!svg || !plan || !appState.candles.length) return;
 
         if (titleEl) {
-          titleEl.textContent = '4H STRUCTURE VS R&B ZONES // ' + plan.symbol;
+          titleEl.textContent = '4H STRUCTURE // ' + plan.symbol;
         }
         if (biasBadge) {
           biasBadge.textContent = plan.isBearish ? 'BEARISH BIAS' : 'BULLISH BIAS';
         }
 
         if (btn1 && btn2) {
-          var activeCls = 'border-[1.5px] border-vintage-ink bg-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-bg transition';
-          var inactiveCls = 'border-[1.5px] border-vintage-ink bg-vintage-panel px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-bg transition';
+          var activeCls = 'border-[1.5px] border-vintage-ink bg-vintage-ink px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-bg transition';
+          var inactiveCls = 'border-[1.5px] border-vintage-ink bg-vintage-panel px-2 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-bg transition';
           btn1.className = appState.activeChartScenario === 1 ? activeCls : inactiveCls;
           btn2.className = appState.activeChartScenario === 2 ? activeCls : inactiveCls;
         }
@@ -1475,13 +1428,11 @@
         var marker = document.getElementById('timeline-marker');
         var markerTag = document.getElementById('marker-time-tag');
         var scrubber = document.getElementById('time-scrubber');
-        var tablePair = document.getElementById('table-pair-label');
 
-        if (pill) pill.textContent = tz === 'WIB' ? 'REF: UTC+7 (WIB)' : 'REF: UTC';
-        if (tablePair && appState.plan) tablePair.textContent = appState.plan.symbol;
+        if (pill) pill.textContent = tz === 'WIB' ? 'UTC+7' : 'UTC';
 
-        var activeBtnCls = 'border-[1.5px] border-vintage-ink bg-vintage-ink px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-bg transition';
-        var inactiveBtnCls = 'border-[1.5px] border-vintage-ink bg-vintage-bg px-3 py-1.5 font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition';
+        var activeBtnCls = 'border border-vintage-ink bg-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-bg transition';
+        var inactiveBtnCls = 'border border-vintage-ink bg-vintage-bg px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel transition';
         if (btnWib) btnWib.className = tz === 'WIB' ? activeBtnCls : inactiveBtnCls;
         if (btnUtc) btnUtc.className = tz === 'UTC' ? activeBtnCls : inactiveBtnCls;
 
@@ -1489,13 +1440,13 @@
         var utcStr = formatMinutesClock(curWib, 'UTC');
         if (readout) {
           readout.textContent = tz === 'WIB'
-            ? wibStr + ' UTC+7 · ' + utcStr + ' UTC'
-            : utcStr + ' UTC · ' + wibStr + ' UTC+7';
+            ? wibStr + ' WIB · ' + utcStr + ' UTC'
+            : utcStr + ' UTC · ' + wibStr + ' WIB';
         }
 
         var pct = (curWib / 1440) * 100;
         if (marker) marker.style.left = pct.toFixed(2) + '%';
-        if (markerTag) markerTag.textContent = tz === 'WIB' ? wibStr + ' WIB' : utcStr + ' UTC';
+        if (markerTag) markerTag.textContent = tz === 'WIB' ? wibStr : utcStr;
         if (scrubber) scrubber.value = String(curWib);
 
         var gridEl = document.getElementById('timeline-grid');
@@ -1539,41 +1490,26 @@
           var stHtml = '';
           for (var j = 0; j < sessions.length; j++) {
             var ses = sessions[j];
-            var statusLabel = 'UPCOMING';
+            var statusLabel = 'NEXT';
             var statusCls = 'bg-vintage-panel text-vintage-ink';
             if (curWib >= ses.startMinWib && curWib <= ses.endMinWib) {
-              statusLabel = 'ACTIVE NOW';
+              statusLabel = 'LIVE';
               statusCls = 'bg-vintage-bull text-white';
             } else if (curWib > ses.endMinWib) {
-              statusLabel = 'COMPLETED';
+              statusLabel = 'DONE';
               statusCls = 'bg-vintage-bg text-vintage-muted';
             }
-            var timeDisplay = tz === 'WIB' ? ses.wibLabel + ' WIB' : ses.utcLabel + ' UTC';
-            stHtml += '<div data-session-start="' + ses.startMinWib + '" class="cursor-pointer border-[1.5px] border-vintage-ink bg-vintage-bg p-3 hover:bg-vintage-panel">' +
-              '<div class="flex items-center justify-between gap-2">' +
-                '<span class="font-mono text-xs font-bold uppercase text-vintage-ink">' + ses.name + '</span>' +
-                '<span class="border border-vintage-ink px-1.5 py-0.5 font-mono text-[10px] font-bold ' + statusCls + '">' + statusLabel + '</span>' +
+            var shortTitle = ses.id === 'daily-close' ? 'DAILY CLOSE' : (ses.id === 'london-open' ? 'LONDON' : 'NEW YORK');
+            var timeDisplay = tz === 'WIB' ? ses.wibLabel.split(' ')[0] + ' WIB' : ses.utcLabel.split(' ')[0] + ' UTC';
+            stHtml += '<div data-session-start="' + ses.startMinWib + '" class="cursor-pointer border border-vintage-ink bg-vintage-bg px-2 py-1 hover:bg-vintage-panel">' +
+              '<div class="flex items-center justify-between gap-1">' +
+                '<span class="font-mono text-[9px] font-bold uppercase text-vintage-ink truncate">' + shortTitle + '</span>' +
+                '<span class="border border-vintage-ink px-1 font-mono text-[8px] font-bold ' + statusCls + '">' + statusLabel + '</span>' +
               '</div>' +
-              '<div class="mt-1 font-mono text-xs font-bold text-vintage-muted tabular-nums">' + timeDisplay + '</div>' +
+              '<div class="mt-0.5 font-mono text-[10px] font-bold text-vintage-muted tabular-nums">' + timeDisplay + '</div>' +
               '</div>';
           }
           statusStrip.innerHTML = stHtml;
-        }
-
-        var tbody = document.getElementById('schedule-table-body');
-        if (tbody) {
-          var tHtml = '';
-          for (var k = 0; k < sessions.length; k++) {
-            var row = sessions[k];
-            var activeRow = curWib >= row.startMinWib && curWib <= row.endMinWib;
-            tHtml += '<tr class="' + (activeRow ? 'bg-vintage-panel font-semibold' : '') + '">' +
-              '<td class="border-r border-vintage-ink/30 p-3 font-mono font-bold text-vintage-ink">' + row.name + '</td>' +
-              '<td class="border-r border-vintage-ink/30 p-3 font-mono font-bold text-vintage-ink tabular-nums">' + row.wibLabel + '</td>' +
-              '<td class="border-r border-vintage-ink/30 p-3 font-mono text-vintage-muted tabular-nums">' + row.utcLabel + '</td>' +
-              '<td class="p-3 text-xs leading-relaxed text-vintage-ink">' + row.watchNote + '</td>' +
-              '</tr>';
-          }
-          tbody.innerHTML = tHtml;
         }
 
         var cardsEl = document.getElementById('session-cards-container');
@@ -1582,19 +1518,20 @@
           for (var sIdx = 0; sIdx < sessions.length; sIdx++) {
             var card = sessions[sIdx];
             var expanded = Boolean(appState.expandedSessionIds[card.id]);
-            cHtml += '<div class="border-[1.5px] border-vintage-ink bg-vintage-bg">' +
-              '<button type="button" data-toggle-session="' + card.id + '" class="flex w-full items-center justify-between p-3 text-left font-mono text-xs font-bold uppercase text-vintage-ink hover:bg-vintage-panel">' +
-                '<span>' + card.name + ' (' + (tz === 'WIB' ? card.wibLabel + ' WIB' : card.utcLabel + ' UTC') + ')</span>' +
+            var shortName = card.id === 'daily-close' ? 'Daily Close' : (card.id === 'london-open' ? 'London Open' : 'NY Open');
+            cHtml += '<div class="border border-vintage-ink bg-vintage-bg">' +
+              '<button type="button" data-toggle-session="' + card.id + '" class="flex w-full items-center justify-between px-2 py-1 text-left font-mono text-[10px] font-bold uppercase text-vintage-ink hover:bg-vintage-panel">' +
+                '<span>' + shortName + ' (' + (tz === 'WIB' ? card.wibLabel : card.utcLabel) + ')</span>' +
                 '<span>' + (expanded ? '[-]' : '[+]') + '</span>' +
               '</button>';
 
             if (expanded) {
-              cHtml += '<div class="space-y-2 border-t border-vintage-ink/30 p-3 text-xs">';
+              cHtml += '<div class="space-y-1 border-t border-vintage-ink/30 px-2 py-1.5 text-[10px]">';
               for (var cItem = 0; cItem < card.checklist.length; cItem++) {
                 var key = card.id + '-' + cItem;
                 var checked = Boolean(appState.checkedItems[key]);
-                cHtml += '<label class="flex cursor-pointer items-start gap-2">' +
-                  '<input type="checkbox" data-check-key="' + key + '" ' + (checked ? 'checked' : '') + ' class="mt-0.5 h-3.5 w-3.5 accent-vintage-ink" />' +
+                cHtml += '<label class="flex cursor-pointer items-start gap-1.5 leading-tight">' +
+                  '<input type="checkbox" data-check-key="' + key + '" ' + (checked ? 'checked' : '') + ' class="mt-0.5 h-3 w-3 accent-vintage-ink" />' +
                   '<span class="' + (checked ? 'line-through text-vintage-muted' : 'text-vintage-ink') + '">' + card.checklist[cItem] + '</span>' +
                   '</label>';
               }
@@ -1729,11 +1666,11 @@
             if (appState.autoAdvanceTimer) {
               clearInterval(appState.autoAdvanceTimer);
               appState.autoAdvanceTimer = null;
-              if (dot) dot.className = 'h-2 w-2 bg-vintage-muted';
-              if (lbl) lbl.textContent = 'SIMULATE: OFF';
+              if (dot) dot.className = 'h-1.5 w-1.5 bg-vintage-muted';
+              if (lbl) lbl.textContent = 'SIM';
             } else {
-              if (dot) dot.className = 'h-2 w-2 bg-vintage-bull';
-              if (lbl) lbl.textContent = 'SIMULATE: ON';
+              if (dot) dot.className = 'h-1.5 w-1.5 bg-vintage-bull';
+              if (lbl) lbl.textContent = 'STOP';
               appState.autoAdvanceTimer = setInterval(function () {
                 appState.currentMinutesWib = (appState.currentMinutesWib + 15) % 1440;
                 renderTimelineAndSchedule();
