@@ -14,7 +14,7 @@
 ## 📸 Interface Preview
 
 ![Terminal Preview](assets/preview-vintage.png)
-*(Tip: Record a quick 5-second GIF typing a pair like `ETH` or `SOL`, toggling Scenario 1/2, and switching themes)*
+
 
 ---
 
